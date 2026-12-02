@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T14:12:34.576981+00:00",
+  "updated_at": "2026-12-02T14:17:09.841697+00:00",
   "items": [
     {
       "title": "Accelerate SharePoint Embedded development with coding agents",
@@ -10,9 +10,9 @@
       "category": "Microsoft"
     },
     {
-      "title": "Build an AI teammate in Teams: Dev Camp and Guidance Sessions",
+      "title": "Come build an AI teammate for Teams with us this December",
       "url": "https://devblogs.microsoft.com/microsoft365dev/build-an-ai-teammate-in-teams-dev-camp-and-guidance-sessions/",
-      "summary": "Two ways to work with us: code along live from December 9 to 11, or book 30 minutes with a Teams Platform engineer and PM to debug your own agent Most agents start in a one-to-one chat. Moving one into a channel or group chat, where a whole team works, needs e",
+      "summary": "Code along with the Teams Agent Platform team in three live sessions this December, then book time with our engineers whenever you need a hand. This December, we want to build with you. Most agents start in a 1:1 chat, but the real value shows up when your age",
       "published": "2026-11-30T22:59:48+00:00",
       "source": "Microsoft",
       "category": "Microsoft"
