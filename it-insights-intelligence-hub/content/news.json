@@ -1,6 +1,22 @@
 {
-  "updated_at": "2026-12-08T01:55:07.194363+00:00",
+  "updated_at": "2026-12-08T23:30:19.035925+00:00",
   "items": [
+    {
+      "title": "Secure by design: Keep your data in your tenant with SharePoint Embedded – Part 1",
+      "url": "https://devblogs.microsoft.com/microsoft365dev/secure-by-design-keep-your-data-in-your-tenant-with-sharepoint-embedded/",
+      "summary": "When a software vendor (ISV) tells you their application “stores documents in SharePoint Embedded,” the first questions from a security team are predictable. Where does our data live? Can the ISV see it? Could another one of the ISV’s customers reach it? What ",
+      "published": "2026-12-08T14:00:48+00:00",
+      "source": "Microsoft",
+      "category": "Microsoft"
+    },
+    {
+      "title": "CVE-2026-145693: Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
+      "summary": "Microsoft Exchange Server contains an improper neutralization of input during web page generation vulnerability in Outlook on the web. An unauthenticated attacker can send a specially crafted email that, when viewed by a user in OWA, can execute attacker-contr",
+      "published": "2026-12-07T00:00:00+00:00",
+      "source": "CISA KEV",
+      "category": "Cybersecurity"
+    },
     {
       "title": "CVE-2026-139934: Microsoft Azure API Management Incorrect Authorization Vulnerability",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934",
@@ -461,22 +477,6 @@
       "title": "Improper neutralization of special elements used in a template engine i",
       "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-225",
       "summary": "CVSSv3 Score: 8.4 An Improper Neutralization of Special Elements Used in a Template Engine vulnerability [CWE-1336] in FortiManager and FortiManager Cloud may allow a low privileged Device Manager admin to obtain super admin privilege on managed FortiGates via",
-      "published": "2026-11-10T08:00:00+00:00",
-      "source": "Fortinet",
-      "category": "Fortinet"
-    },
-    {
-      "title": "Improper neutralization of special elements used in an OS command",
-      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-246",
-      "summary": "CVSSv3 Score: 7.2 An improper Neutralization of Special Elements used in an OS Command ('OS Command Injection') vulnerability (CWE-78) in FortiAnalyzer, FortiAnalyzer Cloud, FortiManager, FortiManager Cloud system-ha plugin may allow an authenticated attacker ",
-      "published": "2026-11-10T08:00:00+00:00",
-      "source": "Fortinet",
-      "category": "Fortinet"
-    },
-    {
-      "title": "Improper neutralization of special elements used in an SQL command",
-      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-221",
-      "summary": "CVSSv3 Score: 8.8 An improper neutralization of special elements used in an SQL Command ('SQL Injection') vulnerability [CWE-89] in FortiAnalyzer, FortiAnalyzer Cloud, FortiManager and FortiManager Cloud may allow an authenticated attacker to execute unauthori",
       "published": "2026-11-10T08:00:00+00:00",
       "source": "Fortinet",
       "category": "Fortinet"
