@@ -1,6 +1,54 @@
 {
-  "updated_at": "2026-12-10T02:56:40.514708+00:00",
+  "updated_at": "2026-12-11T05:49:18.977980+00:00",
   "items": [
+    {
+      "title": "Reducing friction when deploying Office Add-ins to enterprises: Office.js now available on .microsoft",
+      "url": "https://devblogs.microsoft.com/microsoft365dev/reducing-friction-when-deploying-office-add-ins-to-enterprises-office-js-now-available-on-microsoft/",
+      "summary": "Office.js is now available from a new CDN endpoint on the .microsoft domain with more secure defaults, helping simplify allow list coordination with IT admins and making it easier to deploy add-ins to enterprise customers. The post Reducing friction when deplo",
+      "published": "2026-12-10T20:00:03+00:00",
+      "source": "Microsoft",
+      "category": "Microsoft"
+    },
+    {
+      "title": "Out-of-bound write",
+      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-281",
+      "summary": "CVSSv3 Score: 7.7 An Out-of-bounds Write vulnerability [CWE-787] in FortiMail, FortiVoice, FortiRecorder and FortiNDR may allow an unauthenticated attacker to execute arbitrary code or command via crafted HTTP requests. Revised on 2026-12-10 00:00:00",
+      "published": "2026-12-10T07:00:00+00:00",
+      "source": "Fortinet",
+      "category": "Fortinet"
+    },
+    {
+      "title": "CVE-2026-136858: JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858",
+      "summary": "JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent. Successful exploitation",
+      "published": "2026-12-10T00:00:00+00:00",
+      "source": "CISA KEV",
+      "category": "Cybersecurity"
+    },
+    {
+      "title": "CVE-2026-147577: Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
+      "summary": "Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.",
+      "published": "2026-12-10T00:00:00+00:00",
+      "source": "CISA KEV",
+      "category": "Cybersecurity"
+    },
+    {
+      "title": "CVE-2026-0342: Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342",
+      "summary": "Palo Alto Networks PAN-OS contains an improper verification of cryptographic signature vulnerability in SAML authentication that allows an unauthenticated attacker to cause a denial of service or cause the affected firewall to make unauthorized requests to int",
+      "published": "2026-12-10T00:00:00+00:00",
+      "source": "CISA KEV",
+      "category": "Cybersecurity"
+    },
+    {
+      "title": "CVE-2026-105519: Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105519",
+      "summary": "Microsoft Windows Internet Information Services (IIS) contains an improper resolution of path equivalence vulnerability that allows an unauthenticated attacker to execute code over a network. Successful exploitation requires an affected application to use ASP.",
+      "published": "2026-12-10T00:00:00+00:00",
+      "source": "CISA KEV",
+      "category": "Cybersecurity"
+    },
     {
       "title": "Azure Storage innovations: Built to evolve for AI, cloud-native, and mission-critical applications",
       "url": "https://azure.microsoft.com/en-us/blog/azure-storage-innovations-built-to-evolve-for-ai-cloud-native-and-mission-critical-applications/",
@@ -10,17 +58,33 @@
       "category": "Infrastructure"
     },
     {
-      "title": "Authentication bypass in administrative interface",
-      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290",
-      "summary": "CVSSv3 Score: 9.6 An improper authentication [CWE-287] vulnerability in FortiManager and FortiAnalyzer may allow an unauthenticated attacker to execute unauthorized code or commands via crafted HTTP or HTTPS requests.This vulnerability was found being exploite",
+      "title": "Concurrent execution using shared resource with improper synchronization in httpd",
+      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-292",
+      "summary": "CVSSv3 Score: 7.5 A Concurrent Execution using Shared Resource with Improper Synchronization ('Race Condition') vulnerability [CWE-362] in FortiAnalyzer, FortiAnalyzer Cloud, FortiManager, FortiManager Cloud may allow an unauthenticated remote attacker to corr",
       "published": "2026-12-09T07:00:00+00:00",
       "source": "Fortinet",
       "category": "Fortinet"
     },
     {
-      "title": "Concurrent execution using shared resource with improper synchronization in httpd",
-      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-292",
-      "summary": "CVSSv3 Score: 7.5 A Concurrent Execution using Shared Resource with Improper Synchronization ('Race Condition') vulnerability [CWE-362] in FortiAnalyzer, FortiAnalyzer Cloud, FortiManager, FortiManager Cloud may allow an unauthenticated remote attacker to corr",
+      "title": "Incorrect comparison in clusterd",
+      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-293",
+      "summary": "CVSSv3 Score: 8.2 An Incorrect Comparison vulnerability [CWE-697] in FortiManager, FortiAnalyzer, FortiManager Cloud, FortiAnalyzer Cloud may allow an unauthenticated remote attacker to perform a denial of service attack via http requests.Note that FortiManage",
+      "published": "2026-12-09T07:00:00+00:00",
+      "source": "Fortinet",
+      "category": "Fortinet"
+    },
+    {
+      "title": "Missing release of memory after effective lifetime in iked",
+      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-291",
+      "summary": "CVSSv3 Score: 7.5 A Missing Release of Memory after Effective Lifetime[CWE-401] vulnerability in FortiOS may allow an unauthenticated attacker to cause a denial-of-service (DoS) via tcp requests, if IKE-over-TLS is enabled (disabled by default) Revised on 2026",
+      "published": "2026-12-09T07:00:00+00:00",
+      "source": "Fortinet",
+      "category": "Fortinet"
+    },
+    {
+      "title": "Authentication bypass in administrative interface",
+      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290",
+      "summary": "CVSSv3 Score: 9.6 An improper authentication [CWE-287] vulnerability in FortiManager and FortiAnalyzer may allow an unauthenticated attacker to execute unauthorized code or commands via crafted HTTP or HTTPS requests.This vulnerability was found being exploite",
       "published": "2026-12-09T07:00:00+00:00",
       "source": "Fortinet",
       "category": "Fortinet"
@@ -58,28 +122,60 @@
       "category": "Fortinet"
     },
     {
-      "title": "Incorrect comparison in clusterd",
-      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-293",
-      "summary": "CVSSv3 Score: 8.2 An Incorrect Comparison vulnerability [CWE-697] in FortiManager,FortiAnalyzer,FortiManager Cloud,FortiAnalyzer Cloud may allow an unauthenticated remote attacker to perform a denial of service attack via http requests. Revised on 2026-12-09 0",
-      "published": "2026-12-09T07:00:00+00:00",
-      "source": "Fortinet",
-      "category": "Fortinet"
-    },
-    {
-      "title": "Missing release of memory after effective lifetime in iked",
-      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-291",
-      "summary": "CVSSv3 Score: 7.5 A Missing Release of Memory after Effective Lifetime[CWE-401] vulnerability in FortiOS may allow an unauthenticated attacker to cause a denial-of-service (DoS) via tcp requests. Revised on 2026-12-09 00:00:00",
-      "published": "2026-12-09T07:00:00+00:00",
-      "source": "Fortinet",
-      "category": "Fortinet"
-    },
-    {
       "title": "Multiple Improper Access Control vulnerabilities inside API endpoints",
       "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-283",
       "summary": "CVSSv3 Score: 7.5 Improper Access Control vulnerabilities [CWE-284] in FortiSIEM may allow an attacker to disclose confidential information via crafted requests. Revised on 2026-12-09 00:00:00",
       "published": "2026-12-09T07:00:00+00:00",
       "source": "Fortinet",
       "category": "Fortinet"
+    },
+    {
+      "title": "CVE-2026-23871: Meta Platforms WhatsApp Improper Input Validation Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23871",
+      "summary": "Meta Platforms WhatsApp contains an improper input validation that could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was r",
+      "published": "2026-12-09T00:00:00+00:00",
+      "source": "CISA KEV",
+      "category": "Cybersecurity"
+    },
+    {
+      "title": "CVE-2026-52910: Linux Kernel BPF Reuseport Race Condition Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910",
+      "summary": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker wit",
+      "published": "2026-12-09T00:00:00+00:00",
+      "source": "CISA KEV",
+      "category": "Cybersecurity"
+    },
+    {
+      "title": "CVE-2026-142748: Microsoft .NET Framework Code Injection Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
+      "summary": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.",
+      "published": "2026-12-09T00:00:00+00:00",
+      "source": "CISA KEV",
+      "category": "Cybersecurity"
+    },
+    {
+      "title": "CVE-2026-145717: F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717",
+      "summary": "F5 BIG-IP Access Policy Manager (APM) contains an improper neutralization of directives in dynamically evaluated code vulnerability when APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured. An unauthenticated remote attacker can",
+      "published": "2026-12-09T00:00:00+00:00",
+      "source": "CISA KEV",
+      "category": "Cybersecurity"
+    },
+    {
+      "title": "CVE-2026-144435: F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435",
+      "summary": "F5 AI Guardrails and F5 AI Red Team contains a server-side request forgery vulnerability. When configured with the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticated attacker with high-level administrative access may cause t",
+      "published": "2026-12-09T00:00:00+00:00",
+      "source": "CISA KEV",
+      "category": "Cybersecurity"
+    },
+    {
+      "title": "CVE-2026-131530: Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131530",
+      "summary": "Cisco AsyncOS Software for Cisco Secure Email Gateway contains an improper neutralization of directives in dynamically evaluated code vulnerability in the Anti-Spam engine's email-header parsing logic. An unauthenticated remote attacker can send a crafted emai",
+      "published": "2026-12-09T00:00:00+00:00",
+      "source": "CISA KEV",
+      "category": "Cybersecurity"
     },
     {
       "title": "Secure by design: Keep your data in your tenant with SharePoint Embedded – Part 1",
@@ -384,102 +480,6 @@
       "published": "2026-11-20T00:00:00+00:00",
       "source": "CISA KEV",
       "category": "Cybersecurity"
-    },
-    {
-      "title": "Frontier Tuning opens to more customers, with new tools for your teams",
-      "url": "https://devblogs.microsoft.com/microsoft365dev/frontier-tuning-opens-to-more-customers-with-new-tools-for-your-teams/",
-      "summary": "Frontier Tuning is expanding its private preview, giving makers, developers, and subject-matter experts new tools to tune AI for specialized work using their organization’s own expertise and standards. See what’s new, how EY is putting Frontier Tuning to work,",
-      "published": "2026-11-18T16:00:06+00:00",
-      "source": "Microsoft",
-      "category": "Microsoft"
-    },
-    {
-      "title": "SPFx Dev Skills for SPFx 1.24.1: tested across agents and models",
-      "url": "https://devblogs.microsoft.com/microsoft365dev/spfx-dev-skills-for-spfx-1-24-1-tested-across-agents-and-models/",
-      "summary": "SPFx Dev Skills v1.1.2 adds support for SPFx v1.24.1 and React 18 migration. Across 105 evaluation runs, the updated skill improved upgrade quality for every agent and model combination we tested, with 6 of 7 reaching a 100% mean score. The post SPFx Dev Skill",
-      "published": "2026-11-18T11:56:00+00:00",
-      "source": "Microsoft",
-      "category": "Microsoft"
-    },
-    {
-      "title": "Java4Shell Vulnerability - CVE-2026-114938",
-      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-278",
-      "summary": "CVSSv3 Score: 8.1 CVE-2026-114938Vulnerability in the Oracle Java SE, Oracle GraalVM for JDK, Oracle GraalVM Enterprise Edition product of Oracle Java SE (component: Compiler). Supported versions that are affected are Oracle Java SE: 8u511b33-perf, 17.0.21.0.3",
-      "published": "2026-11-18T08:00:00+00:00",
-      "source": "Fortinet",
-      "category": "Fortinet"
-    },
-    {
-      "title": "CVE-2024-10441: Synology DiskStation Manager (DSM) Improper Encoding or Escaping of Output Vulnerability",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-10441",
-      "summary": "Synology DSM contains an improper encoding or escaping of output vulnerability in the system plugin daemon in Synology BeeStation OS (BSM) that could allow a remote attacker to execute arbitrary code via unspecified vectors.",
-      "published": "2026-11-18T00:00:00+00:00",
-      "source": "CISA KEV",
-      "category": "Cybersecurity"
-    },
-    {
-      "title": "CVE-2026-40217: BerriAI LiteLLM Unprotected Alternate Channel Vulnerability",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-40217",
-      "summary": "BerriAI LiteLLM contains an unprotected alternate channel vulnerability that could allow remote attackers to execute arbitrary code via bytecode rewriting at the /guardrails/test_custom_code URI.",
-      "published": "2026-11-18T00:00:00+00:00",
-      "source": "CISA KEV",
-      "category": "Cybersecurity"
-    },
-    {
-      "title": "CVE-2026-90817: Vanderbilt University Research Electronic Data Capture (REDCap) Code Injection Vulnerability",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-90817",
-      "summary": "Vanderbilt University Research Electronic Data Capture (REDCap) contains a code injection vulnerability which could allow an unauthenticated attacker to execute arbitrary code on the server. An attacker could exploit this via crafted HTTP requests that access ",
-      "published": "2026-11-18T00:00:00+00:00",
-      "source": "CISA KEV",
-      "category": "Cybersecurity"
-    },
-    {
-      "title": "CVE-2026-90436: Apache Axis Unsafe Reflection Vulnerability",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-90436",
-      "summary": "Apache Axis contains an unsafe reflection vulnerability that could allow an unauthenticated remote attacker to execute arbitrary code via a crafted SOAP fault message that causes Axis to load and instantiate an attacker-specified class when a suitable class is",
-      "published": "2026-11-18T00:00:00+00:00",
-      "source": "CISA KEV",
-      "category": "Cybersecurity"
-    },
-    {
-      "title": "Introducing the Starter Pack for Work IQ",
-      "url": "https://devblogs.microsoft.com/microsoft365dev/introducing-the-starter-pack-for-work-iq/",
-      "summary": "Announcing the Starter Pack for Work IQ Anyone who has prepared a Copilot demo or who wanted to play with Copilot and Work IQ without touching real business data knows the hardest part is the lack of demo/test content in the target tenant: no emails worth summ",
-      "published": "2026-11-17T23:15:21+00:00",
-      "source": "Microsoft",
-      "category": "Microsoft"
-    },
-    {
-      "title": "Microsoft and Oracle bring agentic AI into flow of enterprise work",
-      "url": "https://azure.microsoft.com/en-us/blog/microsoft-and-oracle-bring-agentic-ai-into-flow-of-enterprise-work/",
-      "summary": "Our new integrations let AI agents reason across Oracle’s business-critical data. The post Microsoft and Oracle bring agentic AI into flow of enterprise work appeared first on Microsoft Azure Blog .",
-      "published": "2026-11-17T18:35:00+00:00",
-      "source": "Microsoft Azure",
-      "category": "Infrastructure"
-    },
-    {
-      "title": "Introducing Azure Catalyst agentic modernization and new AI infrastructure innovations",
-      "url": "https://azure.microsoft.com/en-us/blog/introducing-azure-catalyst-agentic-modernization-and-new-ai-infrastructure-innovations/",
-      "summary": "At Microsoft Ignite 2026, we’ll showcase what’s possible when models, silicon, and cloud infrastructure converge into a single, co-engineered system. By tuning the entire stack, and introducing new capabilities across isolated execution, networking, context ma",
-      "published": "2026-11-17T18:35:00+00:00",
-      "source": "Microsoft Azure",
-      "category": "Infrastructure"
-    },
-    {
-      "title": "Microsoft Ignite 2026: What’s new in Azure, the platform purpose-built for AI",
-      "url": "https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/",
-      "summary": "At Microsoft Ignite, we're sharing what's new across every layer of the platform. New capabilities spanning compute, storage, and networking let you run AI at scale with the control of your own infrastructure, without having to build, secure, and operate all o",
-      "published": "2026-11-17T18:35:00+00:00",
-      "source": "Microsoft Azure",
-      "category": "Infrastructure"
-    },
-    {
-      "title": "Azure Cobalt 200 VMs now available, proven on real workloads and built for the agentic era",
-      "url": "https://azure.microsoft.com/en-us/blog/azure-cobalt-200-vms-now-available-proven-on-real-workloads-and-built-for-the-agentic-era/",
-      "summary": "Azure Cobalt 200 VMs bring improved performance and efficiency to cloud-native applications, databases, developer tools, and agentic AI workloads. The post Azure Cobalt 200 VMs now available, proven on real workloads and built for the agentic era appeared firs",
-      "published": "2026-11-17T18:20:00+00:00",
-      "source": "Microsoft Azure",
-      "category": "Infrastructure"
     }
   ]
 }
