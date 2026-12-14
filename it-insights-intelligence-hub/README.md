@@ -63,6 +63,14 @@ form only submits on Netlify — locally it has no backend.
 - Headers: security and cache headers are defined in both `_headers` (publish
   directory) and `netlify.toml`. Keep the two in sync. The CSP allows Google
   Fonts and the client-side CISA KEV fetch from `raw.githubusercontent.com`.
+- Caching: HTML and `/assets/*` revalidate (`no-cache` / `max-age=0,
+  must-revalidate`) because asset filenames are stable. CSS/JS references
+  carry content-hash `?v=` versions — generated pages get them from
+  `scripts/build_site.py`; if you edit a CSS/JS file referenced by the static
+  pages (`index.html`, `news.html`, `404.html`, `thanks/index.html`), update
+  its `?v=` hash there too (first 10 chars of the file's SHA-256). Long
+  fresh-cache lifetimes on `/assets/*` previously paired new HTML with stale
+  CSS/JS on the deploy preview.
 - The former `editor.html` is no longer deployed; `/editor.html` and
   `/editor` return the custom 404. Edit articles in `content/articles.json`.
 

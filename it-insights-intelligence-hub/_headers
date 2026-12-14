@@ -7,8 +7,23 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
 
+# Asset filenames are stable; HTML references carry content-hash ?v=
+# versions, and unversioned requests must revalidate so a deploy never
+# pairs new HTML with stale CSS/JS.
 /assets/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: no-cache
+
+/*.html
+  Cache-Control: no-cache
+
+/insights/*
+  Cache-Control: no-cache
+
+/thanks/*
+  Cache-Control: no-cache
 
 /content/*
   Cache-Control: no-cache

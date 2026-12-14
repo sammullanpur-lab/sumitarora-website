@@ -12,6 +12,7 @@ idempotent for unchanged input.
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import math
@@ -44,6 +45,28 @@ FOOTER = f"""<footer><div class="footer-brand">IT<span>·</span>INSIGHTS</div><p
 
 def esc(value: object) -> str:
     return html.escape(str(value), quote=True)
+
+
+_ASSET_VERSIONS: dict[str, str] = {}
+
+
+def asset_url(name: str) -> str:
+    """Return /assets/<name> with a content-hash version query.
+
+    Asset filenames are stable, so without versioning a browser can keep
+    serving a stale cached stylesheet/script after a deploy (the preview
+    once showed old CSS against new HTML). A content hash changes the URL
+    exactly when the file changes, which also keeps weekly publishing
+    correct with no manual version bumps.
+    """
+    if name not in _ASSET_VERSIONS:
+        path = SITE_DIR / "assets" / name
+        if path.is_file():
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()[:10]
+            _ASSET_VERSIONS[name] = f"/assets/{name}?v={digest}"
+        else:
+            _ASSET_VERSIONS[name] = f"/assets/{name}"
+    return _ASSET_VERSIONS[name]
 
 
 def parse_date(value: str) -> date:
@@ -85,7 +108,7 @@ def head(title: str, description: str, canonical: str, og_type: str = "website",
 <meta name="author" content="{AUTHOR}">
 <meta name="theme-color" content="#081422">
 <link rel="canonical" href="{esc(canonical)}">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{asset_url('favicon.svg')}" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{AUTHOR} — Original Insights" href="/feed.xml">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{AUTHOR}">
@@ -99,9 +122,9 @@ def head(title: str, description: str, canonical: str, og_type: str = "website",
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
 <meta name="twitter:image" content="{SHARE_IMAGE}">
-<link rel="stylesheet" href="/assets/style.css">
-<link rel="stylesheet" href="/assets/sa-brand-fix.css">
-<link rel="stylesheet" href="/assets/enhancements.css">
+<link rel="stylesheet" href="{asset_url('style.css')}">
+<link rel="stylesheet" href="{asset_url('sa-brand-fix.css')}">
+<link rel="stylesheet" href="{asset_url('enhancements.css')}">
 </head>"""
 
 
@@ -120,7 +143,7 @@ def page(title: str, description: str, canonical: str, main: str,
 {main}
 {FOOTER}
 {ld}
-<script src="/assets/site.js" defer></script>
+<script src="{asset_url('site.js')}" defer></script>
 {scripts}
 </body>
 </html>
@@ -176,7 +199,7 @@ def archive_page(articles: list[dict]) -> str:
     return page(f"Original Insights | {AUTHOR}",
                 "Practical insights on cybersecurity, Microsoft 365, healthcare IT, infrastructure, and IT leadership.",
                 f"{SITE_URL}/insights/", main, json_ld=json_ld,
-                scripts='<script src="/assets/archive.js" defer></script>')
+                scripts=f'<script src="{asset_url("archive.js")}" defer></script>')
 
 
 def article_page(article: dict, articles: list[dict]) -> str:

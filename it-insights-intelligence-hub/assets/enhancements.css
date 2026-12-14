@@ -20,17 +20,33 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 
 
 /* Visible SA monogram: keep the letters above the decorative pseudo-element
-   overlays in sa-brand-fix.css and force a light fill on the dark tile. */
+   overlays in sa-brand-fix.css and force a light fill on the dark tile.
+   Explicit size/weight here also override style.css's
+   `.brandmark { font-size: 1.12rem !important }`, which otherwise shrinks
+   the letters inside the 66px tile. */
 .header a.brand .brandmark {
   display: inline-grid; place-items: center;
+  width: 66px; height: 66px; min-width: 66px; flex: 0 0 66px;
   color: #f8fcff; -webkit-text-fill-color: #f8fcff;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  font-size: 32px !important; font-weight: 850; line-height: 1;
+  letter-spacing: -2px !important;
 }
 .header a.brand .brandmark::before,
 .header a.brand .brandmark::after { z-index: 0; }
 .header a.brand .brandmark-text {
-  position: relative; z-index: 2;
+  display: block; position: relative; z-index: 2;
   color: #f8fcff; -webkit-text-fill-color: #f8fcff;
-  font: inherit; line-height: 1; letter-spacing: inherit;
+  opacity: 1; visibility: visible;
+  font-family: inherit; font-size: inherit; font-weight: 850;
+  line-height: 1; letter-spacing: inherit;
+  text-shadow: 0 2px 12px rgba(124, 212, 245, .25);
+}
+@media (max-width: 900px) {
+  .header a.brand .brandmark { width: 58px; height: 58px; min-width: 58px; flex-basis: 58px; font-size: 29px !important; }
+}
+@media (max-width: 600px) {
+  .header a.brand .brandmark { width: 52px; height: 52px; min-width: 52px; flex-basis: 52px; font-size: 26px !important; }
 }
 
 /* Project proof cards */

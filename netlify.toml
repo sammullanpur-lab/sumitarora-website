@@ -38,10 +38,33 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     Cross-Origin-Opener-Policy = "same-origin"
 
+# Asset filenames are stable; HTML references carry content-hash ?v=
+# versions, and unversioned requests must revalidate so a deploy never
+# pairs new HTML with stale CSS/JS.
 [[headers]]
   for = "/assets/*"
   [headers.values]
-    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/insights/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/thanks/*"
+  [headers.values]
+    Cache-Control = "no-cache"
 
 [[headers]]
   for = "/content/*"

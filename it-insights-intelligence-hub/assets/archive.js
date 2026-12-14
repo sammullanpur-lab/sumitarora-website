@@ -16,10 +16,17 @@
       const show = matchesCategory && matchesSearch;
       card.hidden = !show;
       card.classList.toggle('is-hidden', !show);
+      // Inline display as a belt-and-suspenders measure: filtering must
+      // work even if a stale cached stylesheet lacks the [hidden] rule
+      // (the card's display:flex would otherwise override it).
+      card.style.display = show ? '' : 'none';
       if (show) visible += 1;
     });
     if (count) count.textContent = `Showing ${visible} article${visible === 1 ? '' : 's'}`;
-    if (empty) empty.hidden = visible !== 0;
+    if (empty) {
+      empty.hidden = visible !== 0;
+      empty.style.display = visible === 0 ? '' : 'none';
+    }
   }
 
   buttons.forEach((button) => button.addEventListener('click', () => {
