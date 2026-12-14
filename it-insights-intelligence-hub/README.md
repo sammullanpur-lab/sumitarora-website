@@ -1,28 +1,88 @@
 # IT Insights — Technology Intelligence Hub
 
-## What's new
-- Premium **Technology Intelligence** section on homepage with featured original writing, editorial perspective, latest industry briefing and live CISA KEV entries.
-- Dedicated `news.html` with Microsoft, Fortinet, Cybersecurity and Infrastructure & AI filters.
-- `content/news.json` snapshot with honest "not configured" state; **no fabricated news**.
-- Optional GitHub Actions updater for verified source headlines (every 6 hours).
+Personal professional site for Sumit Arora (sumitarora.ca): enterprise
+infrastructure, cybersecurity, Microsoft cloud and identity, virtualization,
+IT leadership, and healthcare IT.
 
-## Preview locally
-Open the extracted folder in VS Code, start Live Server on `index.html`, then browse the homepage and `news.html`. File URLs (`file://`) cannot fetch JSON.
+## Structure
 
-## Enable automatic news (one-time)
-1. Put this entire site in a GitHub repository. In Netlify, connect the **existing** site to that repository (Site configuration → Build & deploy → Continuous deployment / Link repository). Set publish directory to repository root and no build command.
-2. Commit `.github/workflows/update-news.yml` and `scripts/update_news.py` (already included).
-3. In GitHub → Actions, enable workflows. Run **Update technology briefing** manually once, or wait for the scheduled run. GitHub Actions must have permission to write repository contents (Settings → Actions → General → Workflow permissions → Read and write permissions, or equivalent repo policy).
-4. Confirm `content/news.json` is updated and Netlify automatically deploys the commit.
-5. If GitHub Actions is unavailable, run `python scripts/update_news.py` on a computer with Internet access, then manually redeploy the resulting folder to Netlify. The browser cannot reliably fetch cross-domain RSS directly due to CORS.
+- `index.html` — homepage (profile, expertise, project proof, latest insights,
+  Technology Intelligence, contact form).
+- `insights/` — generated Original Insights archive and one page per article
+  at `/insights/<article-id>/`.
+- `news.html` — Technology Intelligence briefing with topic filters.
+- `content/articles.json` — **single source of truth for articles.**
+- `content/news.json` — scheduled snapshot of official-source headlines.
+- `content/site.json` — LinkedIn URL and contact email.
+- `scripts/build_site.py` — generates article pages, archive, `sitemap.xml`,
+  `feed.xml` (RSS), and `robots.txt` from `content/articles.json`.
+- `scripts/update_news.py` — optional scheduled headline updater (GitHub
+  Actions workflow in `.github/workflows/update-news.yml`).
+- `404.html`, `thanks/` — custom not-found and contact-form thank-you pages.
+- `_headers`, `_redirects`, and the repository-root `netlify.toml` — security
+  and cache headers, redirects, and Netlify build settings.
 
-The updater fetches a small set of official public feeds, removes duplicates, and publishes only valid source URLs. Some publishers may change feeds or block requests; those sources are skipped without inventing stories. It keeps the last successful feed snapshot when all sources fail. No API keys are required. This is an optional publishing workflow and **is not active until configured**.
+## Publishing a new article
 
-## Important
-- Replace placeholder email and LinkedIn in `content/site.json` with your real information before deployment.
-- Preserve your existing `content/site.json` and `content/articles.json` when upgrading from an earlier version.
-- Use the existing `editor.html` locally to edit your original articles. Do not publicly deploy the editor if you don't need it.
-- The featured original article is selected from `content/articles.json`; it is **not** generated from news automatically.
-- CISA KEV is a live client-side request and may be blocked by some networks; fallback link remains.
-- Keep full articles on publisher sites; display only headline, attribution, date and a short source-provided excerpt.
-- This package is a deployable static site, not an authenticated CMS.
+1. Add the article to `content/articles.json` (newest first) with `id`
+   (lowercase slug), `title`, `category`, `date` (`YYYY-MM-DD`), `icon`,
+   `excerpt`, and `body` (plain paragraphs separated by blank lines).
+2. Commit to `main`. Netlify runs `scripts/build_site.py`, which creates
+   `/insights/<id>/` and refreshes the archive, sitemap, and RSS feed.
+3. Generated outputs are also committed so the site works even if Netlify
+   dashboard settings differ. To refresh them locally before committing:
+
+   ```sh
+   python3 scripts/build_site.py
+   ```
+
+   The build is deterministic: unchanged input produces unchanged output.
+
+## Local preview
+
+```sh
+python3 scripts/build_site.py
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000/>. A local server is required because pages
+fetch JSON; `file://` URLs will not load articles or headlines. The contact
+form only submits on Netlify — locally it has no backend.
+
+## Netlify notes
+
+- Root `netlify.toml` sets the build command
+  (`python3 it-insights-intelligence-hub/scripts/build_site.py`) and publish
+  directory (`it-insights-intelligence-hub`). If the dashboard uses different
+  settings, align them with the file; committed generated pages keep the site
+  functional either way.
+- Contact form: static Netlify Forms markup (`data-netlify="true"`, honeypot
+  field, `/thanks/` success page). Form detection must be enabled once in the
+  Netlify UI (Forms → Enable form detection), then redeploy. Configure
+  submission notifications in the Netlify UI so messages reach email.
+- Headers: security and cache headers are defined in both `_headers` (publish
+  directory) and `netlify.toml`. Keep the two in sync. The CSP allows Google
+  Fonts and the client-side CISA KEV fetch from `raw.githubusercontent.com`.
+- The former `editor.html` is no longer deployed; `/editor.html` and
+  `/editor` return the custom 404. Edit articles in `content/articles.json`.
+
+## Technology Intelligence
+
+- Headlines come from `content/news.json`, refreshed by the scheduled GitHub
+  Actions workflow from official public feeds. Items link to publishers with
+  attribution and dates; automated items are not original reporting or
+  endorsements. If updates fail, the last successful snapshot remains.
+- CISA Known Exploited Vulnerabilities entries are fetched live in the browser
+  from the official CISA dataset, with a fallback link if unavailable.
+
+## Decisions still needed
+
+These were intentionally left out rather than invented:
+
+- Primary site goal (consulting, employment, speaking, networking) and any
+  location/service area or availability statement.
+- Certifications, testimonials/recommendations, and a professional headshot.
+- Analytics (for example privacy-conscious analytics or GA4) and Google
+  Search Console / Bing Webmaster Tools verification.
+- A PNG social-share image (currently a branded SVG; some platforms prefer
+  PNG for Open Graph previews).

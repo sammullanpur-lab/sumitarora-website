@@ -1,0 +1,4 @@
+/editor.html /404.html 404
+/editor /404.html 404
+/articles /insights/ 301
+/articles/ /insights/ 301

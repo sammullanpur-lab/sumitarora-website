@@ -1,0 +1,66 @@
+# Netlify configuration for sumitarora.ca.
+# The publish directory is the site folder; the build regenerates article
+# pages, the archive, sitemap, RSS feed, and robots.txt from
+# it-insights-intelligence-hub/content/articles.json. Generated outputs are
+# also committed, so the site still works if dashboard settings differ.
+[build]
+  command = "python3 it-insights-intelligence-hub/scripts/build_site.py"
+  publish = "it-insights-intelligence-hub"
+
+[[redirects]]
+  from = "/editor.html"
+  to = "/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/editor"
+  to = "/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/articles"
+  to = "/insights/"
+  status = 301
+
+[[redirects]]
+  from = "/articles/"
+  to = "/insights/"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; upgrade-insecure-requests"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/content/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/feed.xml"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+    Content-Type = "application/rss+xml; charset=utf-8"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+    Content-Type = "application/xml; charset=utf-8"
+
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
