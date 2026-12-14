@@ -15,6 +15,7 @@
       const matchesSearch = !query || (card.dataset.search || '').includes(query);
       const show = matchesCategory && matchesSearch;
       card.hidden = !show;
+      card.classList.toggle('is-hidden', !show);
       if (show) visible += 1;
     });
     if (count) count.textContent = `Showing ${visible} article${visible === 1 ? '' : 's'}`;

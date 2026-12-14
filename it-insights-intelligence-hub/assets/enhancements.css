@@ -18,6 +18,21 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 .menu { min-width: 48px; min-height: 48px; background: none; border: 1px solid #48616e; color: var(--text); cursor: pointer; }
 .filters button[aria-pressed="true"] { background: var(--accent); color: #08202b; border-color: var(--accent); }
 
+
+/* Visible SA monogram: keep the letters above the decorative pseudo-element
+   overlays in sa-brand-fix.css and force a light fill on the dark tile. */
+.header a.brand .brandmark {
+  display: inline-grid; place-items: center;
+  color: #f8fcff; -webkit-text-fill-color: #f8fcff;
+}
+.header a.brand .brandmark::before,
+.header a.brand .brandmark::after { z-index: 0; }
+.header a.brand .brandmark-text {
+  position: relative; z-index: 2;
+  color: #f8fcff; -webkit-text-fill-color: #f8fcff;
+  font: inherit; line-height: 1; letter-spacing: inherit;
+}
+
 /* Project proof cards */
 .project-proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
 .proof-card { border: 1px solid var(--line); background: linear-gradient(160deg, rgba(17,40,58,.92), rgba(9,22,36,.92)); padding: 28px; border-radius: 18px; }
@@ -64,6 +79,9 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 .archive-count { color: var(--muted); font-size: 14px; margin: 0; }
 .archive-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .archive-card { border: 1px solid var(--line); border-radius: 18px; padding: 26px; background: rgba(13,29,45,.82); display: flex; flex-direction: column; gap: 12px; }
+/* display:flex above would otherwise override the UA [hidden] rule, leaving
+   filtered-out cards visible while the count updated. */
+.archive-card[hidden], .archive-card.is-hidden, #archive-empty[hidden] { display: none !important; }
 .archive-card h2, .archive-card h3 { font-size: 22px; margin: 0; }
 .archive-card p { color: #c9d7e1; margin: 0; font-size: 14px; flex: 1; }
 .archive-card .read-btn { color: var(--accent); font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
