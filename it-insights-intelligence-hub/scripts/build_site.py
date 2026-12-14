@@ -29,7 +29,6 @@ SITE_URL = "https://sumitarora.ca"
 AUTHOR = "Sumit Arora"
 LINKEDIN = "https://www.linkedin.com/in/sumitaarora"
 EMAIL = "contact@sumitarora.ca"
-SHARE_IMAGE = f"{SITE_URL}/assets/share.svg"
 
 CATEGORY_TAGS = {
     "Cybersecurity": ["Cybersecurity", "Risk reduction"],
@@ -38,7 +37,8 @@ CATEGORY_TAGS = {
     "Leadership": ["IT leadership", "Business continuity"],
 }
 
-NAV = """<header class="header"><a class="brand" href="/"><span class="brandmark"><span class="brandmark-text">SA</span></span><span>SUMIT ARORA<small>ENTERPRISE TECHNOLOGY &amp; LEADERSHIP</small></span></a><button aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation" class="menu" type="button">☰</button><nav aria-label="Primary" id="nav"><a href="/#about">About</a><a href="/#expertise">Expertise</a><a href="/#projects">Projects</a><a href="/#healthcare">Healthcare IT</a><a href="/insights/">Insights</a><a href="/news.html">Industry Intelligence</a><a class="nav-cta" href="/#contact">Start a conversation ↗</a></nav></header>"""
+def nav() -> str:
+    return f"""<header class="header"><a class="brand" href="/"><span class="brandmark"><img class="brandmark-logo" src="{asset_url('logo-pulse.svg')}" alt="" width="124" height="100"></span><span>SUMIT ARORA<small>ENTERPRISE TECHNOLOGY &amp; LEADERSHIP</small></span></a><button aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation" class="menu" type="button">☰</button><nav aria-label="Primary" id="nav"><a href="/#about">About</a><a href="/#expertise">Expertise</a><a href="/#projects">Projects</a><a href="/#healthcare">Healthcare IT</a><a href="/insights/">Insights</a><a href="/news.html">Industry Intelligence</a><a class="nav-cta" href="/#contact">Start a conversation ↗</a></nav></header>"""
 
 FOOTER = f"""<footer><div class="footer-brand">IT<span>·</span>INSIGHTS</div><p>Enterprise technology. Practical insights. Thoughtful leadership.</p><nav aria-label="Footer" class="footer-links"><a href="/insights/">Insights</a><a href="/news.html">Technology Intelligence</a><a href="/feed.xml">RSS feed</a><a href="{LINKEDIN}" rel="noopener" target="_blank">LinkedIn</a><a href="mailto:{EMAIL}">Email</a></nav><span>© <span id="year"></span> {AUTHOR} · Built for clarity.</span><a href="#top">Back to top ↑</a></footer>"""
 
@@ -115,13 +115,13 @@ def head(title: str, description: str, canonical: str, og_type: str = "website",
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{esc(canonical)}">
-<meta property="og:image" content="{SHARE_IMAGE}">
+<meta property="og:image" content="{SITE_URL}{asset_url('share.svg')}">
 <meta property="og:image:alt" content="{AUTHOR} — Enterprise Technology and IT Leadership">
 {extra}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
-<meta name="twitter:image" content="{SHARE_IMAGE}">
+<meta name="twitter:image" content="{SITE_URL}{asset_url('share.svg')}">
 <link rel="stylesheet" href="{asset_url('style.css')}">
 <link rel="stylesheet" href="{asset_url('sa-brand-fix.css')}">
 <link rel="stylesheet" href="{asset_url('enhancements.css')}">
@@ -139,7 +139,7 @@ def page(title: str, description: str, canonical: str, main: str,
     return f"""{head(title, description, canonical, og_type, article)}
 <body id="top">
 <a class="skip-link" href="#main">Skip to main content</a>
-{NAV}
+{nav()}
 {main}
 {FOOTER}
 {ld}
@@ -252,7 +252,7 @@ def article_page(article: dict, articles: list[dict]) -> str:
         "publisher": {"@type": "Person", "name": AUTHOR, "url": SITE_URL},
         "articleSection": article["category"],
         "keywords": ", ".join(tags_for(article)),
-        "image": SHARE_IMAGE,
+        "image": f"{SITE_URL}{asset_url('share.svg')}",
         "inLanguage": "en-CA",
     }
     return page(f"{article['title']} | {AUTHOR}", article["excerpt"], url, main,
