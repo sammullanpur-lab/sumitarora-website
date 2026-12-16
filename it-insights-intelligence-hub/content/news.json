@@ -1,6 +1,30 @@
 {
-  "updated_at": "2026-12-15T10:00:32.174020+00:00",
+  "updated_at": "2026-12-16T05:53:51.347228+00:00",
   "items": [
+    {
+      "title": "Secure by design: Stay in control of ISV app access – Part 2",
+      "url": "https://devblogs.microsoft.com/microsoft365dev/secure-by-design-stay-in-control-of-isv-app-access-part-2/",
+      "summary": "With this three-part Secure by design series, we do a deep dive into how SharePoint Embedded is designed so that the content an application stores for you lives inside the Microsoft 365 consuming tenant, under your policies, your identities, and your audit log",
+      "published": "2026-12-15T14:00:30+00:00",
+      "source": "Microsoft",
+      "category": "Microsoft"
+    },
+    {
+      "title": "The path from AI spend to AI value runs through your infrastructure",
+      "url": "https://azure.microsoft.com/en-us/blog/the-path-from-ai-spend-to-ai-value-runs-through-your-infrastructure/",
+      "summary": "At Ignite, Microsoft introduced capabilities across the stack to help organizations manage AI investment. The post The path from AI spend to AI value runs through your infrastructure appeared first on Microsoft Azure Blog .",
+      "published": "2026-12-14T17:00:00+00:00",
+      "source": "Microsoft Azure",
+      "category": "Infrastructure"
+    },
+    {
+      "title": "GitHub Copilot meets Microsoft IQ!",
+      "url": "https://devblogs.microsoft.com/microsoft365dev/github-copilot-meets-microsoft-iq/",
+      "summary": "What if your coding assistant understood not only your repository, but also the business behind it? Today, with Microsoft IQ, and Work IQ in particular, GitHub Copilot can securely bring requirements, conversations, and decisions stored in Microsoft 365 direct",
+      "published": "2026-12-14T10:36:31+00:00",
+      "source": "Microsoft",
+      "category": "Microsoft"
+    },
     {
       "title": "SSHole password authentication bypass (CVE-2026-123158)",
       "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-297",
@@ -74,17 +98,17 @@
       "category": "Infrastructure"
     },
     {
-      "title": "Path confusion vulnerability in GUI",
-      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280",
-      "summary": "CVSSv3 Score: 9.8 An Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') [CWE-22] in the GUI may allow a remote unauthenticated attacker to bypass the authentication and execute any requests as an administrator. Revised on 2026-12-14",
+      "title": "Concurrent execution using shared resource with improper synchronization in httpd",
+      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-292",
+      "summary": "CVSSv3 Score: 7.5 A Concurrent Execution using Shared Resource with Improper Synchronization ('Race Condition') vulnerability [CWE-362] in FortiAnalyzer, FortiAnalyzer Cloud, FortiManager, FortiManager Cloud may allow an unauthenticated remote attacker to corr",
       "published": "2026-12-09T07:00:00+00:00",
       "source": "Fortinet",
       "category": "Fortinet"
     },
     {
-      "title": "Concurrent execution using shared resource with improper synchronization in httpd",
-      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-292",
-      "summary": "CVSSv3 Score: 7.5 A Concurrent Execution using Shared Resource with Improper Synchronization ('Race Condition') vulnerability [CWE-362] in FortiAnalyzer, FortiAnalyzer Cloud, FortiManager, FortiManager Cloud may allow an unauthenticated remote attacker to corr",
+      "title": "Path confusion vulnerability in GUI",
+      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280",
+      "summary": "CVSSv3 Score: 9.8 An Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') [CWE-22] in the GUI may allow a remote unauthenticated attacker to bypass the authentication and execute any requests as an administrator. Revised on 2026-12-14",
       "published": "2026-12-09T07:00:00+00:00",
       "source": "Fortinet",
       "category": "Fortinet"
@@ -454,30 +478,6 @@
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133968",
       "summary": "Project MONAI MONAI Label contains a path traversal vulnerability that allows an unauthenticated remote attacker to write arbitrary files outside the intended datastore directory, potentially resulting in remote code execution.",
       "published": "2026-11-23T00:00:00+00:00",
-      "source": "CISA KEV",
-      "category": "Cybersecurity"
-    },
-    {
-      "title": "CVE-2026-134624: N-able MailAssure (SpamExperts) Server-Side Request Forgery (SSRF) Vulnerability",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134624",
-      "summary": "N-able MailAssure (SpamExperts) contains a server-side request forgery vulnerability in the LDAP synchronization connection check that allows an authenticated API user to connect to arbitrary internal hosts and ports, determine which are reachable, and send cr",
-      "published": "2026-11-23T00:00:00+00:00",
-      "source": "CISA KEV",
-      "category": "Cybersecurity"
-    },
-    {
-      "title": "NGINX vulnerabilities",
-      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-279",
-      "summary": "CVSSv3 Score: 8.1 CVE-2026-123007 (high)This vulnerability affects NGINX OSS versions 1.31.0 - 1.31.8, 1.9.5 - 1.30.6.CVE-2026-123633 (high)This vulnerability affects NGINX OSS versions 1.31.0 - 1.31.8, 1.19.7 - 1.30.6.CVE-2026-121810 (high)This vulnerability ",
-      "published": "2026-11-20T08:00:00+00:00",
-      "source": "Fortinet",
-      "category": "Fortinet"
-    },
-    {
-      "title": "CVE-2026-129448: Apache Roller Deserialization of Untrusted Data Vulnerability",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129448",
-      "summary": "Apache Roller contains a deserialization of untrusted data vulnerability that allows an unauthenticated remote attacker to execute arbitrary code via the XML-RPC endpoint, which accepts and deserializes vendor extension types before authentication. This CVE co",
-      "published": "2026-11-20T00:00:00+00:00",
       "source": "CISA KEV",
       "category": "Cybersecurity"
     }
