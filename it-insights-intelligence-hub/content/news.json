@@ -1,6 +1,22 @@
 {
-  "updated_at": "2026-12-16T21:00:02.426928+00:00",
+  "updated_at": "2026-12-17T17:53:48.253285+00:00",
   "items": [
+    {
+      "title": "Sovereignty you can verify: How Microsoft and Intel® build trust into every layer",
+      "url": "https://azure.microsoft.com/en-us/blog/sovereignty-you-can-verify-how-microsoft-and-intel-build-trust-into-every-layer/",
+      "summary": "AI has expanded digital sovereignty beyond where data lives. Learn how Microsoft Sovereign Cloud and Intel help organizations apply the right control to every workload and verify that control is working, from silicon to cloud. The post Sovereignty you can veri",
+      "published": "2026-12-16T21:00:00+00:00",
+      "source": "Microsoft Azure",
+      "category": "Infrastructure"
+    },
+    {
+      "title": "Ignite 2026 recap: building AI agents that work with your team",
+      "url": "https://devblogs.microsoft.com/microsoft365dev/ignite-2026-recap-building-ai-agents-that-work-with-your-team/",
+      "summary": "At Microsoft Ignite 2026, Natalie, Umang and Ricky from the Teams Agent Platform team showed what developers can build when AI agents work as teammates in Microsoft Teams, inside the conversations where teams make decisions and get work done. For the full list",
+      "published": "2026-12-16T19:48:10+00:00",
+      "source": "Microsoft",
+      "category": "Microsoft"
+    },
     {
       "title": "CVE-2022-32793: Apple Multiple Products Out-of-Bounds Write Vulnerability",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-32793",
@@ -461,22 +477,6 @@
       "title": "CVE-2023-25914: Danfoss AK-SM 800A Series Path Traversal Vulnerability",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-25914",
       "summary": "Danfoss AK-SM 800A Series contains a path traversal vulnerability that could allow an attacker to access and read underlying server system files via the XML interface.",
-      "published": "2026-11-25T00:00:00+00:00",
-      "source": "CISA KEV",
-      "category": "Cybersecurity"
-    },
-    {
-      "title": "CVE-2023-25915: Danfoss AK-SM 800A Series Improper Input Validation Vulnerability",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-25915",
-      "summary": "Danfoss AK-SM 800A Series contains an improper input validation vulnerability that could allow a remote attacker to run arbitrary commands on the affected system.",
-      "published": "2026-11-25T00:00:00+00:00",
-      "source": "CISA KEV",
-      "category": "Cybersecurity"
-    },
-    {
-      "title": "CVE-2026-133324: Mitel MiCollab Not Failing Securely Vulnerability",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133324",
-      "summary": "Mitel MiCollab contains a not failing securely vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to bypass authentication controls and perform unauthorized actions.",
       "published": "2026-11-25T00:00:00+00:00",
       "source": "CISA KEV",
       "category": "Cybersecurity"
