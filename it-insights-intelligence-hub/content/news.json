@@ -1,6 +1,38 @@
 {
-  "updated_at": "2026-12-17T17:53:48.253285+00:00",
+  "updated_at": "2026-12-18T17:41:04.448159+00:00",
   "items": [
+    {
+      "title": "Inside the AI datacenter: How Microsoft and NVIDIA engineer for scale",
+      "url": "https://azure.microsoft.com/en-us/blog/inside-the-ai-datacenter-how-microsoft-and-nvidia-engineer-for-scale/",
+      "summary": "Delivering at scale in the next era of AI relies on purpose-built compute, networking, and datacenter design. The post Inside the AI datacenter: How Microsoft and NVIDIA engineer for scale appeared first on Microsoft Azure Blog .",
+      "published": "2026-12-17T17:00:00+00:00",
+      "source": "Microsoft Azure",
+      "category": "Infrastructure"
+    },
+    {
+      "title": "CVE-2026-151754: Barracuda Email Security Gateway OS Command Injection Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151754",
+      "summary": "Barracuda Email Security Gateway (ESG) contains an OS command injection vulnerability that allows an unauthenticated remote attacker with access to the web interface to execute arbitrary operating system commands. Successful exploitation may result in root-lev",
+      "published": "2026-12-17T00:00:00+00:00",
+      "source": "CISA KEV",
+      "category": "Cybersecurity"
+    },
+    {
+      "title": "CVE-2026-154269: Drupal Core Missing Authorization Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154269",
+      "summary": "Drupal Core contains a missing authorization vulnerability in the JSON:API component that does not sufficiently enforce access restrictions on certain data and values. An unauthenticated remote attacker could exploit this vulnerability to access and disclose i",
+      "published": "2026-12-17T00:00:00+00:00",
+      "source": "CISA KEV",
+      "category": "Cybersecurity"
+    },
+    {
+      "title": "CVE-2026-133146: Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133146",
+      "summary": "Ping Identity PingAM contains an incomplete list of disallowed inputs vulnerability that could allow an attacker to register a username matching a reserved identity and gain temporary, unintended elevated access. The issue affects default, unhardened self-host",
+      "published": "2026-12-17T00:00:00+00:00",
+      "source": "CISA KEV",
+      "category": "Cybersecurity"
+    },
     {
       "title": "Sovereignty you can verify: How Microsoft and Intel® build trust into every layer",
       "url": "https://azure.microsoft.com/en-us/blog/sovereignty-you-can-verify-how-microsoft-and-intel-build-trust-into-every-layer/",
@@ -194,17 +226,17 @@
       "category": "Infrastructure"
     },
     {
-      "title": "Concurrent execution using shared resource with improper synchronization in httpd",
-      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-292",
-      "summary": "CVSSv3 Score: 7.5 A Concurrent Execution using Shared Resource with Improper Synchronization ('Race Condition') vulnerability [CWE-362] in FortiAnalyzer, FortiAnalyzer Cloud, FortiManager, FortiManager Cloud may allow an unauthenticated remote attacker to corr",
+      "title": "Path confusion vulnerability in GUI",
+      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280",
+      "summary": "CVSSv3 Score: 9.8 An Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') [CWE-22] in the GUI may allow a remote unauthenticated attacker to bypass the authentication and execute any requests as an administrator.This vulnerability is ",
       "published": "2026-12-09T07:00:00+00:00",
       "source": "Fortinet",
       "category": "Fortinet"
     },
     {
-      "title": "Path confusion vulnerability in GUI",
-      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280",
-      "summary": "CVSSv3 Score: 9.8 An Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') [CWE-22] in the GUI may allow a remote unauthenticated attacker to bypass the authentication and execute any requests as an administrator. Revised on 2026-12-14",
+      "title": "Concurrent execution using shared resource with improper synchronization in httpd",
+      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-292",
+      "summary": "CVSSv3 Score: 7.5 A Concurrent Execution using Shared Resource with Improper Synchronization ('Race Condition') vulnerability [CWE-362] in FortiAnalyzer, FortiAnalyzer Cloud, FortiManager, FortiManager Cloud may allow an unauthenticated remote attacker to corr",
       "published": "2026-12-09T07:00:00+00:00",
       "source": "Fortinet",
       "category": "Fortinet"
@@ -448,38 +480,6 @@
       "published": "2026-11-25T09:01:55+00:00",
       "source": "Microsoft",
       "category": "Microsoft"
-    },
-    {
-      "title": "CVE-2026-103406: Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router OS Command Injection Vulnerability",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103406",
-      "summary": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router contain an OS command injection vulnerability that could allow a remote attacker to execute arbitrary commands as root via a specially crafted salt minion ID.",
-      "published": "2026-11-25T00:00:00+00:00",
-      "source": "CISA KEV",
-      "category": "Cybersecurity"
-    },
-    {
-      "title": "CVE-2026-133469: Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133469",
-      "summary": "Vates Xen Orchestra contains an improper validation of specified type of input vulnerability that could allow an unauthenticated attacker to bypass authentication and perform actions with administrative privileges via a specially crafted authentication token c",
-      "published": "2026-11-25T00:00:00+00:00",
-      "source": "CISA KEV",
-      "category": "Cybersecurity"
-    },
-    {
-      "title": "CVE-2025-41450: Danfoss AK-SM 800A Series Improper Authentication Vulnerability",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-41450",
-      "summary": "Danfoss AK-SM 800A Series contains an improper authentication vulnerability that could allow an attacker to generate a web report exposing sensitive information, including internal IP addresses, usernames, and store names.",
-      "published": "2026-11-25T00:00:00+00:00",
-      "source": "CISA KEV",
-      "category": "Cybersecurity"
-    },
-    {
-      "title": "CVE-2023-25914: Danfoss AK-SM 800A Series Path Traversal Vulnerability",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-25914",
-      "summary": "Danfoss AK-SM 800A Series contains a path traversal vulnerability that could allow an attacker to access and read underlying server system files via the XML interface.",
-      "published": "2026-11-25T00:00:00+00:00",
-      "source": "CISA KEV",
-      "category": "Cybersecurity"
     }
   ]
 }
