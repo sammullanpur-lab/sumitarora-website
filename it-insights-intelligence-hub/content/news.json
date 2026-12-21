@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-20T17:16:17.120242+00:00",
+  "updated_at": "2026-12-21T21:01:31.287688+00:00",
   "items": [
+    {
+      "title": "Secure by design: Share smart, govern with confidence with SharePoint Embedded – Part 3",
+      "url": "https://devblogs.microsoft.com/microsoft365dev/secure-by-design-share-smart-govern-with-confidence-with-sharepoint-embedded-part-3/",
+      "summary": "With this three-part series, we do a deep dive into how SharePoint Embedded is designed so that the content an application stores for you lives inside your own Microsoft 365 tenant, under your policies, your identities and your audit log. We take you through t",
+      "published": "2026-12-21T18:00:26+00:00",
+      "source": "Microsoft",
+      "category": "Microsoft"
+    },
     {
       "title": "Strengthening security through modernization",
       "url": "https://azure.microsoft.com/en-us/blog/strengthening-security-through-modernization/",
@@ -88,6 +96,14 @@
       "published": "2026-12-18T00:00:00+00:00",
       "source": "CISA KEV",
       "category": "Cybersecurity"
+    },
+    {
+      "title": "Upcoming security change to Microsoft Graph PowerShell interactive sign-in",
+      "url": "https://devblogs.microsoft.com/microsoft365dev/upcoming-security-change-to-microsoft-graph-powershell-interactive-sign-in/",
+      "summary": "Microsoft is strengthening browser-based interactive sign-in for the default Microsoft Graph PowerShell application. Starting February 23, 2027, we will require a secure browser response that restricts authorization codes from being returned in localhost URL q",
+      "published": "2026-12-17T18:31:52+00:00",
+      "source": "Microsoft",
+      "category": "Microsoft"
     },
     {
       "title": "Inside the AI datacenter: How Microsoft and NVIDIA engineer for scale",
@@ -461,22 +477,6 @@
       "title": "CVE-2026-139934: Microsoft Azure API Management Incorrect Authorization Vulnerability",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934",
       "summary": "Microsoft Azure API Management contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative operations, including ",
-      "published": "2026-12-04T00:00:00+00:00",
-      "source": "CISA KEV",
-      "category": "Cybersecurity"
-    },
-    {
-      "title": "CVE-2026-80325: Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80325",
-      "summary": "Ping Identity PingIDM contains an incorrect permission assignment for critical resource vulnerability that allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized",
-      "published": "2026-12-04T00:00:00+00:00",
-      "source": "CISA KEV",
-      "category": "Cybersecurity"
-    },
-    {
-      "title": "CVE-2026-80326: Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80326",
-      "summary": "Ping Identity PingIDM contains an improper preservation of permissions vulnerability that allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unautho",
       "published": "2026-12-04T00:00:00+00:00",
       "source": "CISA KEV",
       "category": "Cybersecurity"
