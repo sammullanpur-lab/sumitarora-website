@@ -1,12 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Sumit Arora — Original Insights</title>
-    <link>https://sumitarora.ca/insights/</link>
+    <title>Sumit Arora — The Pulse &amp; Original Insights</title>
+    <link>https://sumitarora.ca/pulse/</link>
     <atom:link href="https://sumitarora.ca/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Practical insights on cybersecurity, Microsoft 365, healthcare IT, infrastructure, and IT leadership.</description>
     <language>en-CA</language>
-    <lastBuildDate>Sun, 13 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>The Pulse Issue 1 — Every identity needs an owner and an expiry date.</title>
+      <link>https://sumitarora.ca/pulse/issue-1/</link>
+      <guid isPermaLink="true">https://sumitarora.ca/pulse/issue-1/</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <category>The Pulse — Weekly IT Brief</category>
+      <description>Issue 1: Entra agent identities get lifecycle policies, the Shared PC fingerprint trap, classic Outlook's reprieve to 2035, and why vendor access should expire when the work does.</description>
+      <content:encoded><![CDATA[<p><strong>Every identity needs an owner and an expiry date.</strong></p>
+<p>AI agents, guest accounts, shared workstations, vendor access — four different problems, one question: who still has access, and who is accountable for it?</p>
+<h2>Top story — AI agents are becoming identities, and Entra now treats them that way</h2>
+<p>Microsoft has made automated lifecycle management for agent identities generally available in Entra. Lifecycle policies check whether each agent has a human sponsor, is still needed, and has been active recently — if not, Entra notifies, then disables or deletes the agent according to your instructions. An out-of-the-box policy disables agent identities inactive for 60 days.</p>
+<p><strong>Why it matters:</strong> The next access-review headache won&#x27;t be a forgotten employee account. It will be an AI agent somebody spun up for a project in March that still has access in December, with no owner. The fix is the same one good IT has always used: a named sponsor, an inactivity rule, and automatic expiry.</p>
+<p><strong>Do this:</strong> Before your organization deploys agents at scale, decide who sponsors each one and what &quot;inactive&quot; means. Retrofitting ownership is much harder than requiring it up front.</p>
+<h2>Practical tip — Shared workstations: the Shared PC trap</h2>
+<p>A workstation used by two to four named people sounds like an obvious candidate for Shared PC mode. If the goal is fingerprint sign-in, that choice quietly breaks the design: enabling Shared PC mode sets Use Windows Hello for Business and Use biometrics to Disabled.</p>
+<p>For a small, fixed group, a normal Entra-joined multi-user device is usually the better fit. Windows Hello for Business supports up to 10 users per device, so two to four people is well within the limit. Each person enrols once, creates a Hello PIN, and registers their fingerprint. After that, daily sign-in is select-your-tile-and-touch — no email prompt, no password.</p>
+<p>And keep the PIN. Hello requires it as a fallback for an injured finger or a failed reader. That is not a design flaw; it is the recovery path that keeps a biometric problem from becoming a help-desk problem. Enable PIN recovery and test it before rollout.</p>
+<p><strong>Do this:</strong> Shared does not always mean Shared PC mode. Match the profile to the sign-in experience you actually want, then pilot it with every user who will touch the device.</p>
+<h2>Microsoft 365 watch — Classic Outlook gets a reprieve to 2035</h2>
+<p>Microsoft told admins on December 16 (Message Center MC1594989) that classic Outlook for Windows will be supported until at least 2035, up from 2029, aligning with on-premises Exchange Server. The planned March 2027 automatic switch to new Outlook is cancelled, and from January 2027 admins can replace the &quot;Try the new Outlook&quot; toggle with a launch button that keeps classic Outlook running side by side.</p>
+<p><strong>Why it matters:</strong> If your 2027 plan had a forced Outlook migration in it, that deadline just disappeared. Migration timing is back in IT&#x27;s hands — which also means &quot;we&#x27;ll deal with it later&quot; needs an actual date, or later becomes 2035.</p>
+<h2>Healthcare IT corner — Vendor access should expire when the work does</h2>
+<p>Guest lifecycle policies in Entra Lifecycle Workflows are now generally available: tenant-wide policies check attestation, inactivity, access, and sponsor status, then automatically disable or remove guest accounts that no longer meet requirements and notify their sponsors.</p>
+<p>For clinics, this is the vendor-access problem with a built-in answer. EMR, imaging, and device vendors need access — but it should be named, sponsored, and time-bound, not a shared support account left enabled &quot;just in case.&quot; If nobody inside the organization will attest that a vendor still needs access, the account should not survive the review.</p>
+<p><strong>Do this:</strong> Before January, list every external account with access to clinical systems, name its internal sponsor, and set its expiry. Anything without a sponsor gets disabled, not debated.</p>
+<h2>One leadership thought — Ask who owns it, and when it expires</h2>
+<p>Access reviews fail when they ask &quot;is this account still needed?&quot; — everyone says yes. They work when they ask &quot;who owns this, and when does it expire?&quot; Ownership plus a date turns a security chore into a decision somebody has to make. That holds for employees, guests, vendors, and now AI agents.</p>]]></content:encoded>
+    </item>
     <item>
       <title>A Year-End IT Checklist for Healthcare Clinics</title>
       <link>https://sumitarora.ca/insights/year-end-clinic-it-checklist/</link>

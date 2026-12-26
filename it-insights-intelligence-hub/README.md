@@ -10,17 +10,39 @@ IT leadership, and healthcare IT.
   Technology Intelligence, contact form).
 - `insights/` — generated Original Insights archive and one page per article
   at `/insights/<article-id>/`.
+- `pulse/` — generated The Pulse weekly IT brief: landing page at `/pulse/`
+  (latest issue) and one page per issue at `/pulse/<issue-id>/`.
 - `news.html` — Technology Intelligence briefing with topic filters.
 - `content/articles.json` — **single source of truth for articles.**
+- `content/newsletter.json` — **single source of truth for The Pulse issues**
+  (theme, sections, why-it-matters/do-this callouts, sources).
 - `content/news.json` — scheduled snapshot of official-source headlines.
 - `content/site.json` — LinkedIn URL and contact email.
-- `scripts/build_site.py` — generates article pages, archive, `sitemap.xml`,
-  `feed.xml` (RSS), and `robots.txt` from `content/articles.json`.
+- `scripts/build_site.py` — generates article pages, archive, The Pulse
+  pages, `sitemap.xml`, `feed.xml` (RSS), and `robots.txt` from
+  `content/articles.json` and `content/newsletter.json`.
 - `scripts/update_news.py` — optional scheduled headline updater (GitHub
   Actions workflow in `.github/workflows/update-news.yml`).
 - `404.html`, `thanks/` — custom not-found and contact-form thank-you pages.
 - `_headers`, `_redirects`, and the repository-root `netlify.toml` — security
   and cache headers, redirects, and Netlify build settings.
+
+## Publishing The Pulse (weekly format since 2026-12-26)
+
+The weekly format is The Pulse newsletter, replacing the standalone weekly
+blog article. The Insights archive and existing articles remain.
+
+1. Add the new issue to `content/newsletter.json` (newest first) with `id`
+   (lowercase slug, e.g. `issue-2`), `number`, `date`, `week_label`,
+   `reading_time`, `theme`, `theme_intro`, `excerpt`, and `sections`
+   (each with `kicker`, `title`, `body` paragraphs, and optional
+   `why_it_matters`, `do_this`, and `source`).
+2. Commit to `main` with `[skip netlify]` in the commit message so the issue
+   rides the next automated industry-news deploy and uses no extra Netlify
+   deploy credit. Netlify runs `scripts/build_site.py`, which refreshes
+   `/pulse/`, creates `/pulse/<issue-id>/`, and updates the sitemap and RSS.
+3. There is no email signup backend yet; do not add a subscribe form that
+   implies one. Link readers to LinkedIn or the contact form instead.
 
 ## Publishing a new article
 

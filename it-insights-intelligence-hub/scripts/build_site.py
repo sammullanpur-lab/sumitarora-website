@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Generate article pages, archive, sitemap, RSS feed, and robots.txt.
+"""Generate article pages, archive, The Pulse newsletter, sitemap, RSS, robots.
 
-content/articles.json is the single source of truth for articles. Adding an
-article there and rebuilding (locally or on Netlify) creates its page at
-/insights/<id>/ and refreshes the archive, sitemap, and feed.
+content/articles.json is the single source of truth for articles and
+content/newsletter.json for The Pulse weekly brief. Adding an article or an
+issue there and rebuilding (locally or on Netlify) creates its page and
+refreshes the archive, newsletter landing page, sitemap, and feed.
 
 Generated outputs are committed to the repository so the site also works if
 the Netlify dashboard build settings differ; the build is deterministic and
@@ -38,9 +39,9 @@ CATEGORY_TAGS = {
 }
 
 def nav() -> str:
-    return f"""<header class="header"><a class="brand" href="/"><span class="brandmark"><img class="brandmark-logo" src="{asset_url('logo-pulse.svg')}" alt="" width="124" height="100"></span><span>SUMIT ARORA<small>ENTERPRISE TECHNOLOGY &amp; LEADERSHIP</small></span></a><button aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation" class="menu" type="button">☰</button><nav aria-label="Primary" id="nav"><a href="/#about">About</a><a href="/#expertise">Expertise</a><a href="/#projects">Projects</a><a href="/#healthcare">Healthcare IT</a><a href="/insights/">Insights</a><a href="/news.html">Industry Intelligence</a><a class="nav-cta" href="/#contact">Start a conversation ↗</a></nav></header>"""
+    return f"""<header class="header"><a class="brand" href="/"><span class="brandmark"><img class="brandmark-logo" src="{asset_url('logo-pulse.svg')}" alt="" width="124" height="100"></span><span>SUMIT ARORA<small>ENTERPRISE TECHNOLOGY &amp; LEADERSHIP</small></span></a><button aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation" class="menu" type="button">☰</button><nav aria-label="Primary" id="nav"><a href="/#about">About</a><a href="/#expertise">Expertise</a><a href="/#projects">Projects</a><a href="/#healthcare">Healthcare IT</a><a href="/pulse/">The Pulse</a><a href="/insights/">Insights</a><a href="/news.html">Industry Intelligence</a><a class="nav-cta" href="/#contact">Start a conversation ↗</a></nav></header>"""
 
-FOOTER = f"""<footer><div class="footer-brand">IT<span>·</span>INSIGHTS</div><p>Enterprise technology. Practical insights. Thoughtful leadership.</p><nav aria-label="Footer" class="footer-links"><a href="/insights/">Insights</a><a href="/news.html">Technology Intelligence</a><a href="/feed.xml">RSS feed</a><a href="{LINKEDIN}" rel="noopener" target="_blank">LinkedIn</a><a href="mailto:{EMAIL}">Email</a></nav><span>© <span id="year"></span> {AUTHOR} · Built for clarity.</span><a href="#top">Back to top ↑</a></footer>"""
+FOOTER = f"""<footer><div class="footer-brand">IT<span>·</span>INSIGHTS</div><p>Enterprise technology. Practical insights. Thoughtful leadership.</p><nav aria-label="Footer" class="footer-links"><a href="/pulse/">The Pulse</a><a href="/insights/">Insights</a><a href="/news.html">Technology Intelligence</a><a href="/feed.xml">RSS feed</a><a href="{LINKEDIN}" rel="noopener" target="_blank">LinkedIn</a><a href="mailto:{EMAIL}">Email</a></nav><span>© <span id="year"></span> {AUTHOR} · Built for clarity.</span><a href="#top">Back to top ↑</a></footer>"""
 
 
 def esc(value: object) -> str:
@@ -259,11 +260,90 @@ def article_page(article: dict, articles: list[dict]) -> str:
                 og_type="article", article=article, json_ld=json_ld)
 
 
-def sitemap(articles: list[dict]) -> str:
-    latest = max(a["date"] for a in articles)
+def issue_url(issue: dict) -> str:
+    return f"{SITE_URL}/pulse/{issue['id']}/"
+
+
+def pulse_section(index: int, section: dict) -> str:
+    body = "\n".join(f"<p>{esc(par)}</p>" for par in section.get("body", []))
+    callouts = ""
+    if section.get("why_it_matters"):
+        callouts += (f'<aside class="pulse-callout"><span>WHY IT MATTERS</span>'
+                     f"<p>{esc(section['why_it_matters'])}</p></aside>")
+    if section.get("do_this"):
+        callouts += (f'<aside class="pulse-callout do"><span>DO THIS</span>'
+                     f"<p>{esc(section['do_this'])}</p></aside>")
+    source = ""
+    if section.get("source"):
+        source = (f'<p class="pulse-source">Source: <a href="{esc(section["source"]["url"])}" '
+                  f'rel="noopener" target="_blank">{esc(section["source"]["label"])} ↗</a></p>')
+    return f"""<section class="pulse-section" id="section-{index + 1}" aria-labelledby="pulse-heading-{index + 1}">
+<span class="kicker">{index + 1:02d} / {esc(section['kicker'].upper())}</span>
+<h2 id="pulse-heading-{index + 1}">{esc(section['title'])}</h2>
+{body}
+{callouts}
+{source}
+</section>"""
+
+
+def pulse_issue_main(issue: dict, issues: list[dict], landing: bool) -> str:
+    contents = "".join(
+        f'<li><a href="#section-{i + 1}"><span>{i + 1:02d}</span>{esc(sec["kicker"])}</a></li>'
+        for i, sec in enumerate(issue["sections"]))
+    sections = "\n".join(pulse_section(i, sec) for i, sec in enumerate(issue["sections"]))
+    archive_items = "".join(
+        f'<li><a href="/pulse/{esc(other["id"])}/">Issue {esc(other["number"])} — '
+        f'{esc(other["theme"])}</a> <span>{esc(human_date(other["date"]))}</span></li>'
+        for other in issues)
+    share_url = quote(issue_url(issue), safe="")
+    return f"""<main class="page-main wide pulse-page" id="main">
+<nav aria-label="Breadcrumb" class="breadcrumbs"><a href="/">Home</a><span aria-hidden="true">›</span><span aria-current="page">The Pulse</span></nav>
+<header class="pulse-cover">
+<span class="kicker">THE PULSE — WEEKLY IT BRIEF</span>
+<h1>The Pulse<em>.</em></h1>
+<p class="pulse-cover-sub">Issue {esc(issue['number'])} · {esc(issue['week_label'])} · {esc(issue['reading_time'])}</p>
+<p class="pulse-theme">{esc(issue['theme'])}</p>
+<p class="article-dek">{esc(issue['theme_intro'])}</p>
+<div class="actions"><a class="btn primary" href="#section-1">Read this issue ↓</a><a class="btn secondary" href="https://www.linkedin.com/sharing/share-offsite/?url={share_url}" rel="noopener" target="_blank">Share on LinkedIn ↗</a></div>
+</header>
+<nav class="pulse-contents" aria-label="In this issue"><span>IN THIS ISSUE</span><ol>{contents}</ol></nav>
+{sections}
+<aside class="author-box pulse-signoff"><span class="kicker">THE PULSE</span><h2>A weekly IT brief by {AUTHOR}</h2><p>Enterprise infrastructure, Microsoft cloud and identity, cybersecurity, and healthcare IT — one practical brief each week. Follow along on LinkedIn, or browse the <a class="text-link" href="/insights/">Insights archive</a> for longer articles.</p><p><a class="text-link" href="{LINKEDIN}" rel="noopener" target="_blank">Connect on LinkedIn ↗</a></p></aside>
+<section class="pulse-archive" aria-labelledby="pulse-archive-heading"><span class="kicker">PAST ISSUES</span><h2 id="pulse-archive-heading">The Pulse archive</h2><ul>{archive_items}</ul></section>
+</main>"""
+
+
+def pulse_page(issue: dict, issues: list[dict], landing: bool = False) -> str:
+    canonical = f"{SITE_URL}/pulse/" if landing else issue_url(issue)
+    title = (f"The Pulse — Weekly IT Brief | {AUTHOR}" if landing
+             else f"The Pulse Issue {issue['number']}: {issue['theme']} | {AUTHOR}")
+    json_ld = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting" if not landing else "CollectionPage",
+        "headline": f"The Pulse Issue {issue['number']} — {issue['theme']}",
+        "description": issue["excerpt"],
+        "url": canonical,
+        "mainEntityOfPage": canonical,
+        "datePublished": issue["date"],
+        "author": {"@type": "Person", "name": AUTHOR, "url": SITE_URL,
+                   "sameAs": [LINKEDIN]},
+        "publisher": {"@type": "Person", "name": AUTHOR, "url": SITE_URL},
+        "image": f"{SITE_URL}{asset_url('share.svg')}",
+        "inLanguage": "en-CA",
+    }
+    return page(title, issue["excerpt"], canonical,
+                pulse_issue_main(issue, issues, landing),
+                og_type="article" if not landing else "website",
+                json_ld=json_ld)
+
+
+def sitemap(articles: list[dict], issues: list[dict]) -> str:
+    latest = max([a["date"] for a in articles] + [i["date"] for i in issues])
     entries = [(f"{SITE_URL}/", latest, "weekly", "1.0"),
+               (f"{SITE_URL}/pulse/", latest, "weekly", "0.95"),
                (f"{SITE_URL}/insights/", latest, "weekly", "0.9"),
                (f"{SITE_URL}/news.html", latest, "daily", "0.7")]
+    entries += [(issue_url(i), i["date"], "monthly", "0.85") for i in issues]
     entries += [(article_url(a), a["date"], "monthly", "0.8") for a in articles]
     urls = "\n".join(
         f"  <url><loc>{xml_escape(loc)}</loc><lastmod>{mod}</lastmod>"
@@ -274,8 +354,8 @@ def sitemap(articles: list[dict]) -> str:
             f"{urls}\n</urlset>\n")
 
 
-def feed(articles: list[dict]) -> str:
-    latest = max(parse_date(a["date"]) for a in articles)
+def feed(articles: list[dict], issues: list[dict]) -> str:
+    latest = max([parse_date(a["date"]) for a in articles] + [parse_date(i["date"]) for i in issues])
     built = format_datetime(datetime.combine(latest, time(12, 0), timezone.utc))
     items = []
     for a in articles:
@@ -292,11 +372,35 @@ def feed(articles: list[dict]) -> str:
       <description>{xml_escape(a['excerpt'])}</description>
       <content:encoded><![CDATA[{body}]]></content:encoded>
     </item>""")
+
+    issue_items = []
+    for issue in issues:
+        published = format_datetime(
+            datetime.combine(parse_date(issue["date"]), time(12, 0), timezone.utc))
+        parts = [f"<p><strong>{esc(issue['theme'])}</strong></p>",
+                 f"<p>{esc(issue['theme_intro'])}</p>"]
+        for sec in issue["sections"]:
+            parts.append(f"<h2>{esc(sec['kicker'])} — {esc(sec['title'])}</h2>")
+            parts += [f"<p>{esc(par)}</p>" for par in sec.get("body", [])]
+            if sec.get("why_it_matters"):
+                parts.append(f"<p><strong>Why it matters:</strong> {esc(sec['why_it_matters'])}</p>")
+            if sec.get("do_this"):
+                parts.append(f"<p><strong>Do this:</strong> {esc(sec['do_this'])}</p>")
+        issue_items.append(f"""    <item>
+      <title>The Pulse Issue {issue['number']} — {xml_escape(issue['theme'])}</title>
+      <link>{issue_url(issue)}</link>
+      <guid isPermaLink="true">{issue_url(issue)}</guid>
+      <pubDate>{published}</pubDate>
+      <category>The Pulse — Weekly IT Brief</category>
+      <description>{xml_escape(issue['excerpt'])}</description>
+      <content:encoded><![CDATA[{chr(10).join(parts)}]]></content:encoded>
+    </item>""")
+    items = issue_items + items
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>{AUTHOR} — Original Insights</title>
-    <link>{SITE_URL}/insights/</link>
+    <title>{AUTHOR} — The Pulse &amp; Original Insights</title>
+    <link>{SITE_URL}/pulse/</link>
     <atom:link href="{SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Practical insights on cybersecurity, Microsoft 365, healthcare IT, infrastructure, and IT leadership.</description>
     <language>en-CA</language>
@@ -324,6 +428,25 @@ def main() -> None:
         parse_date(a["date"])
     articles.sort(key=lambda a: a["date"], reverse=True)
 
+    newsletter = json.loads((SITE_DIR / "content" / "newsletter.json").read_text(encoding="utf-8"))
+    issues = newsletter.get("issues") if isinstance(newsletter, dict) else None
+    if not isinstance(issues, list) or not issues:
+        raise SystemExit("content/newsletter.json must contain a non-empty issues list")
+    seen_issues: set[str] = set()
+    for issue in issues:
+        for field in ("id", "number", "date", "theme", "excerpt", "sections"):
+            if not str(issue.get(field, "")).strip():
+                raise SystemExit(f"Newsletter issue missing {field}: {issue.get('id', '<unknown>')}")
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", issue["id"]):
+            raise SystemExit(f"Newsletter issue id must be a lowercase slug: {issue['id']}")
+        if issue["id"] in seen_issues:
+            raise SystemExit(f"Duplicate newsletter issue id: {issue['id']}")
+        seen_issues.add(issue["id"])
+        parse_date(issue["date"])
+        if not issue["sections"]:
+            raise SystemExit(f"Newsletter issue has no sections: {issue['id']}")
+    issues.sort(key=lambda i: i["date"], reverse=True)
+
     insights = SITE_DIR / "insights"
     if insights.exists():
         shutil.rmtree(insights)
@@ -334,12 +457,22 @@ def main() -> None:
         target.mkdir()
         (target / "index.html").write_text(article_page(article, articles), encoding="utf-8")
 
-    (SITE_DIR / "sitemap.xml").write_text(sitemap(articles), encoding="utf-8")
-    (SITE_DIR / "feed.xml").write_text(feed(articles), encoding="utf-8")
+    pulse = SITE_DIR / "pulse"
+    if pulse.exists():
+        shutil.rmtree(pulse)
+    pulse.mkdir(parents=True)
+    (pulse / "index.html").write_text(pulse_page(issues[0], issues, landing=True), encoding="utf-8")
+    for issue in issues:
+        target = pulse / issue["id"]
+        target.mkdir()
+        (target / "index.html").write_text(pulse_page(issue, issues), encoding="utf-8")
+
+    (SITE_DIR / "sitemap.xml").write_text(sitemap(articles, issues), encoding="utf-8")
+    (SITE_DIR / "feed.xml").write_text(feed(articles, issues), encoding="utf-8")
     (SITE_DIR / "robots.txt").write_text(
         "User-agent: *\nAllow: /\n\n"
         f"Sitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
-    print(f"Generated archive and {len(articles)} article pages, sitemap.xml, feed.xml, robots.txt")
+    print(f"Generated archive, {len(articles)} article pages, The Pulse landing and {len(issues)} issue page(s), sitemap.xml, feed.xml, robots.txt")
 
 
 if __name__ == "__main__":

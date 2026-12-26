@@ -144,3 +144,65 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* The Pulse — weekly IT brief (replaced the weekly blog format, 2026-12-26). */
+.pulse-page { max-width: 980px; }
+.pulse-cover {
+  position: relative; overflow: hidden; border: 1px solid var(--line);
+  border-radius: 28px; padding: clamp(34px, 6vw, 72px);
+  background:
+    radial-gradient(600px 300px at 85% -10%, rgba(251,113,133,.28), transparent 60%),
+    radial-gradient(700px 380px at -10% 110%, rgba(45,212,191,.22), transparent 60%),
+    linear-gradient(160deg, #0c243d, #061524 70%);
+  margin-bottom: 34px;
+}
+.pulse-cover::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 26px; height: 44px;
+  background: url("/assets/logo-pulse.svg") center / min(720px, 90%) auto no-repeat;
+  opacity: .5; pointer-events: none;
+}
+.pulse-cover h1 { font-size: clamp(56px, 10vw, 116px); line-height: .95; margin: 14px 0 10px; letter-spacing: -.02em; }
+.pulse-cover h1 em { color: #fb7185; font-style: normal; }
+.pulse-cover-sub { color: var(--accent); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; }
+.pulse-theme { font-size: clamp(26px, 4vw, 40px); font-weight: 750; line-height: 1.2; margin: 26px 0 14px; max-width: 720px; }
+.pulse-cover .article-dek { max-width: 700px; }
+.pulse-cover .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 54px; }
+.pulse-contents { border: 1px solid var(--line); border-radius: 20px; padding: 22px 26px; background: rgba(13,29,45,.86); margin-bottom: 54px; }
+.pulse-contents > span { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .14em; }
+.pulse-contents ol { display: flex; flex-wrap: wrap; gap: 10px 26px; list-style: none; padding: 0; margin: 14px 0 0; }
+.pulse-contents a { color: var(--text); font-weight: 650; display: inline-flex; gap: 8px; align-items: baseline; min-height: 44px; }
+.pulse-contents a span { color: #fb7185; font-weight: 800; }
+.pulse-contents a:hover { color: var(--accent); }
+.pulse-section { max-width: 760px; margin: 0 auto 64px; scroll-margin-top: 120px; }
+.pulse-section h2 { font-size: clamp(30px, 4.4vw, 44px); line-height: 1.15; margin: 14px 0 20px; }
+.pulse-section p { font-size: 18px; line-height: 1.82; color: #e3edf4; margin: 0 0 24px; }
+.pulse-callout { border-left: 4px solid var(--accent); background: rgba(45,212,191,.08); border-radius: 0 16px 16px 0; padding: 18px 22px; margin: 28px 0; }
+.pulse-callout.do { border-left-color: #fb7185; background: rgba(251,113,133,.08); }
+.pulse-callout span { font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--accent); }
+.pulse-callout.do span { color: #fb7185; }
+.pulse-callout p { margin: 8px 0 0; font-size: 16px; }
+.pulse-source { font-size: 14px !important; color: var(--muted) !important; }
+.pulse-source a { color: var(--accent); }
+.pulse-signoff, .pulse-archive { max-width: 860px; margin-inline: auto; }
+.pulse-archive { margin-top: 54px; }
+.pulse-archive ul { list-style: none; padding: 0; }
+.pulse-archive li { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; border-block: 1px solid var(--line); padding: 16px 0; }
+.pulse-archive a { color: var(--text); font-weight: 650; }
+.pulse-archive a:hover { color: var(--accent); }
+.pulse-archive li span { color: var(--muted); }
+.pulse-home-feature {
+  border: 1px solid var(--line); border-radius: 24px; padding: clamp(26px, 4vw, 44px);
+  background:
+    radial-gradient(500px 240px at 90% -20%, rgba(251,113,133,.25), transparent 60%),
+    linear-gradient(160deg, #0c243d, #061524 75%);
+  margin-bottom: 34px;
+}
+.pulse-home-feature h3 { font-size: clamp(28px, 4vw, 42px); margin: 10px 0 12px; line-height: 1.15; }
+.pulse-home-feature p { color: #d5e2e9; max-width: 720px; }
+.pulse-home-feature .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+@media (max-width: 700px) {
+  .pulse-cover { padding: 30px 22px; }
+  .pulse-cover .actions { margin-bottom: 44px; }
+  .pulse-section p { font-size: 17px; }
+  .pulse-contents { padding: 18px 20px; }
+}

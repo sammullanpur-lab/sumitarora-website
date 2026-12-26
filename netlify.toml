@@ -1,7 +1,7 @@
 # Netlify configuration for sumitarora.ca.
 # The publish directory is the site folder; the build regenerates article
-# pages, the archive, sitemap, RSS feed, and robots.txt from
-# it-insights-intelligence-hub/content/articles.json. Generated outputs are
+# pages, the archive, The Pulse newsletter pages, sitemap, RSS feed, and
+# robots.txt from content/articles.json and content/newsletter.json. Generated outputs are
 # also committed, so the site still works if dashboard settings differ.
 [build]
   command = "python3 it-insights-intelligence-hub/scripts/build_site.py"
@@ -58,6 +58,11 @@
 
 [[headers]]
   for = "/insights/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/pulse/*"
   [headers.values]
     Cache-Control = "no-cache"
 

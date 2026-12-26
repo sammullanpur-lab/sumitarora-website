@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Pulse Issue 1: Every identity needs an owner and an expiry date. | Sumit Arora</title>
+<meta name="description" content="Issue 1: Entra agent identities get lifecycle policies, the Shared PC fingerprint trap, classic Outlook&#x27;s reprieve to 2035, and why vendor access should expire when the work does.">
+<meta name="author" content="Sumit Arora">
+<meta name="theme-color" content="#081422">
+<link rel="canonical" href="https://sumitarora.ca/pulse/issue-1/">
+<link rel="icon" href="/assets/favicon.svg?v=1601bc482e" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Sumit Arora — Original Insights" href="/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sumit Arora">
+<meta property="og:title" content="The Pulse Issue 1: Every identity needs an owner and an expiry date. | Sumit Arora">
+<meta property="og:description" content="Issue 1: Entra agent identities get lifecycle policies, the Shared PC fingerprint trap, classic Outlook&#x27;s reprieve to 2035, and why vendor access should expire when the work does.">
+<meta property="og:url" content="https://sumitarora.ca/pulse/issue-1/">
+<meta property="og:image" content="https://sumitarora.ca/assets/share.svg?v=f500f763b5">
+<meta property="og:image:alt" content="Sumit Arora — Enterprise Technology and IT Leadership">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Pulse Issue 1: Every identity needs an owner and an expiry date. | Sumit Arora">
+<meta name="twitter:description" content="Issue 1: Entra agent identities get lifecycle policies, the Shared PC fingerprint trap, classic Outlook&#x27;s reprieve to 2035, and why vendor access should expire when the work does.">
+<meta name="twitter:image" content="https://sumitarora.ca/assets/share.svg?v=f500f763b5">
+<link rel="stylesheet" href="/assets/style.css?v=1cde3100e4">
+<link rel="stylesheet" href="/assets/sa-brand-fix.css?v=2b8e336b34">
+<link rel="stylesheet" href="/assets/enhancements.css?v=f30e4a440f">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="header"><a class="brand" href="/"><span class="brandmark"><img class="brandmark-logo" src="/assets/logo-pulse.svg?v=c259fa2f89" alt="" width="124" height="100"></span><span>SUMIT ARORA<small>ENTERPRISE TECHNOLOGY &amp; LEADERSHIP</small></span></a><button aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation" class="menu" type="button">☰</button><nav aria-label="Primary" id="nav"><a href="/#about">About</a><a href="/#expertise">Expertise</a><a href="/#projects">Projects</a><a href="/#healthcare">Healthcare IT</a><a href="/pulse/">The Pulse</a><a href="/insights/">Insights</a><a href="/news.html">Industry Intelligence</a><a class="nav-cta" href="/#contact">Start a conversation ↗</a></nav></header>
+<main class="page-main wide pulse-page" id="main">
+<nav aria-label="Breadcrumb" class="breadcrumbs"><a href="/">Home</a><span aria-hidden="true">›</span><span aria-current="page">The Pulse</span></nav>
+<header class="pulse-cover">
+<span class="kicker">THE PULSE — WEEKLY IT BRIEF</span>
+<h1>The Pulse<em>.</em></h1>
+<p class="pulse-cover-sub">Issue 1 · Week of December 21, 2026 · 3-minute read</p>
+<p class="pulse-theme">Every identity needs an owner and an expiry date.</p>
+<p class="article-dek">AI agents, guest accounts, shared workstations, vendor access — four different problems, one question: who still has access, and who is accountable for it?</p>
+<div class="actions"><a class="btn primary" href="#section-1">Read this issue ↓</a><a class="btn secondary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsumitarora.ca%2Fpulse%2Fissue-1%2F" rel="noopener" target="_blank">Share on LinkedIn ↗</a></div>
+</header>
+<nav class="pulse-contents" aria-label="In this issue"><span>IN THIS ISSUE</span><ol><li><a href="#section-1"><span>01</span>Top story</a></li><li><a href="#section-2"><span>02</span>Practical tip</a></li><li><a href="#section-3"><span>03</span>Microsoft 365 watch</a></li><li><a href="#section-4"><span>04</span>Healthcare IT corner</a></li><li><a href="#section-5"><span>05</span>One leadership thought</a></li></ol></nav>
+<section class="pulse-section" id="section-1" aria-labelledby="pulse-heading-1">
+<span class="kicker">01 / TOP STORY</span>
+<h2 id="pulse-heading-1">AI agents are becoming identities, and Entra now treats them that way</h2>
+<p>Microsoft has made automated lifecycle management for agent identities generally available in Entra. Lifecycle policies check whether each agent has a human sponsor, is still needed, and has been active recently — if not, Entra notifies, then disables or deletes the agent according to your instructions. An out-of-the-box policy disables agent identities inactive for 60 days.</p>
+<aside class="pulse-callout"><span>WHY IT MATTERS</span><p>The next access-review headache won&#x27;t be a forgotten employee account. It will be an AI agent somebody spun up for a project in March that still has access in December, with no owner. The fix is the same one good IT has always used: a named sponsor, an inactivity rule, and automatic expiry.</p></aside><aside class="pulse-callout do"><span>DO THIS</span><p>Before your organization deploys agents at scale, decide who sponsors each one and what &quot;inactive&quot; means. Retrofitting ownership is much harder than requiring it up front.</p></aside>
+<p class="pulse-source">Source: <a href="https://techcommunity.microsoft.com/blog/microsoft-entra-blog/ai-is-changing-access-see-how-microsoft-entra-helps-you-stay-ahead-/4556456" rel="noopener" target="_blank">Microsoft Entra announcements, Ignite November 2026 ↗</a></p>
+</section>
+<section class="pulse-section" id="section-2" aria-labelledby="pulse-heading-2">
+<span class="kicker">02 / PRACTICAL TIP</span>
+<h2 id="pulse-heading-2">Shared workstations: the Shared PC trap</h2>
+<p>A workstation used by two to four named people sounds like an obvious candidate for Shared PC mode. If the goal is fingerprint sign-in, that choice quietly breaks the design: enabling Shared PC mode sets Use Windows Hello for Business and Use biometrics to Disabled.</p>
+<p>For a small, fixed group, a normal Entra-joined multi-user device is usually the better fit. Windows Hello for Business supports up to 10 users per device, so two to four people is well within the limit. Each person enrols once, creates a Hello PIN, and registers their fingerprint. After that, daily sign-in is select-your-tile-and-touch — no email prompt, no password.</p>
+<p>And keep the PIN. Hello requires it as a fallback for an injured finger or a failed reader. That is not a design flaw; it is the recovery path that keeps a biometric problem from becoming a help-desk problem. Enable PIN recovery and test it before rollout.</p>
+<aside class="pulse-callout do"><span>DO THIS</span><p>Shared does not always mean Shared PC mode. Match the profile to the sign-in experience you actually want, then pilot it with every user who will touch the device.</p></aside>
+<p class="pulse-source">Source: <a href="https://learn.microsoft.com/en-us/windows/configuration/shared-pc/shared-pc-technical" rel="noopener" target="_blank">Microsoft Learn — Shared PC technical reference ↗</a></p>
+</section>
+<section class="pulse-section" id="section-3" aria-labelledby="pulse-heading-3">
+<span class="kicker">03 / MICROSOFT 365 WATCH</span>
+<h2 id="pulse-heading-3">Classic Outlook gets a reprieve to 2035</h2>
+<p>Microsoft told admins on December 16 (Message Center MC1594989) that classic Outlook for Windows will be supported until at least 2035, up from 2029, aligning with on-premises Exchange Server. The planned March 2027 automatic switch to new Outlook is cancelled, and from January 2027 admins can replace the &quot;Try the new Outlook&quot; toggle with a launch button that keeps classic Outlook running side by side.</p>
+<aside class="pulse-callout"><span>WHY IT MATTERS</span><p>If your 2027 plan had a forced Outlook migration in it, that deadline just disappeared. Migration timing is back in IT&#x27;s hands — which also means &quot;we&#x27;ll deal with it later&quot; needs an actual date, or later becomes 2035.</p></aside>
+<p class="pulse-source">Source: <a href="https://office-watch.com/2026/classic-outlook-support-2035/" rel="noopener" target="_blank">Office Watch summary of MC1594989 ↗</a></p>
+</section>
+<section class="pulse-section" id="section-4" aria-labelledby="pulse-heading-4">
+<span class="kicker">04 / HEALTHCARE IT CORNER</span>
+<h2 id="pulse-heading-4">Vendor access should expire when the work does</h2>
+<p>Guest lifecycle policies in Entra Lifecycle Workflows are now generally available: tenant-wide policies check attestation, inactivity, access, and sponsor status, then automatically disable or remove guest accounts that no longer meet requirements and notify their sponsors.</p>
+<p>For clinics, this is the vendor-access problem with a built-in answer. EMR, imaging, and device vendors need access — but it should be named, sponsored, and time-bound, not a shared support account left enabled &quot;just in case.&quot; If nobody inside the organization will attest that a vendor still needs access, the account should not survive the review.</p>
+<aside class="pulse-callout do"><span>DO THIS</span><p>Before January, list every external account with access to clinical systems, name its internal sponsor, and set its expiry. Anything without a sponsor gets disabled, not debated.</p></aside>
+<p class="pulse-source">Source: <a href="https://techcommunity.microsoft.com/blog/microsoft-entra-blog/whats-new-in-microsoft-entra-december-2026/4556459" rel="noopener" target="_blank">What&#x27;s new in Microsoft Entra: December 2026 ↗</a></p>
+</section>
+<section class="pulse-section" id="section-5" aria-labelledby="pulse-heading-5">
+<span class="kicker">05 / ONE LEADERSHIP THOUGHT</span>
+<h2 id="pulse-heading-5">Ask who owns it, and when it expires</h2>
+<p>Access reviews fail when they ask &quot;is this account still needed?&quot; — everyone says yes. They work when they ask &quot;who owns this, and when does it expire?&quot; Ownership plus a date turns a security chore into a decision somebody has to make. That holds for employees, guests, vendors, and now AI agents.</p>
+
+
+</section>
+<aside class="author-box pulse-signoff"><span class="kicker">THE PULSE</span><h2>A weekly IT brief by Sumit Arora</h2><p>Enterprise infrastructure, Microsoft cloud and identity, cybersecurity, and healthcare IT — one practical brief each week. Follow along on LinkedIn, or browse the <a class="text-link" href="/insights/">Insights archive</a> for longer articles.</p><p><a class="text-link" href="https://www.linkedin.com/in/sumitaarora" rel="noopener" target="_blank">Connect on LinkedIn ↗</a></p></aside>
+<section class="pulse-archive" aria-labelledby="pulse-archive-heading"><span class="kicker">PAST ISSUES</span><h2 id="pulse-archive-heading">The Pulse archive</h2><ul><li><a href="/pulse/issue-1/">Issue 1 — Every identity needs an owner and an expiry date.</a> <span>December 21, 2026</span></li></ul></section>
+</main>
+<footer><div class="footer-brand">IT<span>·</span>INSIGHTS</div><p>Enterprise technology. Practical insights. Thoughtful leadership.</p><nav aria-label="Footer" class="footer-links"><a href="/pulse/">The Pulse</a><a href="/insights/">Insights</a><a href="/news.html">Technology Intelligence</a><a href="/feed.xml">RSS feed</a><a href="https://www.linkedin.com/in/sumitaarora" rel="noopener" target="_blank">LinkedIn</a><a href="mailto:contact@sumitarora.ca">Email</a></nav><span>© <span id="year"></span> Sumit Arora · Built for clarity.</span><a href="#top">Back to top ↑</a></footer>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The Pulse Issue 1 — Every identity needs an owner and an expiry date.","description":"Issue 1: Entra agent identities get lifecycle policies, the Shared PC fingerprint trap, classic Outlook's reprieve to 2035, and why vendor access should expire when the work does.","url":"https://sumitarora.ca/pulse/issue-1/","mainEntityOfPage":"https://sumitarora.ca/pulse/issue-1/","datePublished":"2026-12-21","author":{"@type":"Person","name":"Sumit Arora","url":"https://sumitarora.ca","sameAs":["https://www.linkedin.com/in/sumitaarora"]},"publisher":{"@type":"Person","name":"Sumit Arora","url":"https://sumitarora.ca"},"image":"https://sumitarora.ca/assets/share.svg?v=f500f763b5","inLanguage":"en-CA"}</script>
+<script src="/assets/site.js?v=7745ee55c9" defer></script>
+
+</body>
+</html>

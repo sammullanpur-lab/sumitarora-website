@@ -22,6 +22,9 @@
 /insights/*
   Cache-Control: no-cache
 
+/pulse/*
+  Cache-Control: no-cache
+
 /thanks/*
   Cache-Control: no-cache
 
