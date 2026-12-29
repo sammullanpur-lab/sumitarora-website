@@ -1,6 +1,62 @@
 {
-  "updated_at": "2026-12-28T22:22:06.056149+00:00",
+  "updated_at": "2026-12-29T19:53:54.269368+00:00",
   "items": [
+    {
+      "title": "CVE-2026-161211: Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211",
+      "summary": "Validator Nu.Validator contains an improper control of generation of code vulnerability which can allow an unauthenticated remote attacker to supply a malicious schema to an affected checker web service, which can result in arbitrary command execution in the c",
+      "published": "2026-12-29T00:00:00+00:00",
+      "source": "CISA KEV",
+      "category": "Cybersecurity"
+    },
+    {
+      "title": "CVE-2026-52728: pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52728",
+      "summary": "pluginsGLPI GenericObject contains an improper control of generation of code vulnerability in object-type name handling. An authenticated user with permission to update GenericObject object types can inject PHP code into generated locale files, leading to arbi",
+      "published": "2026-12-29T00:00:00+00:00",
+      "source": "CISA KEV",
+      "category": "Cybersecurity"
+    },
+    {
+      "title": "CVE-2020-15175: Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175",
+      "summary": "Teclib GLPI contains a files or directories accessible to external parties vulnerability in the pluginimage.send.php endpoint. An unauthenticated remote attacker can submit crafted parameters that remove the .htaccess file protecting GLPI's files directory, po",
+      "published": "2026-12-29T00:00:00+00:00",
+      "source": "CISA KEV",
+      "category": "Cybersecurity"
+    },
+    {
+      "title": "CVE-2026-149358: CAREL boss Supervisors Use of Weak Credentials Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358",
+      "summary": "CAREL boss supervisors contain a use of weak credentials vulnerability that allows a remote attacker with access to the web management interface to use predictable credentials for a built-in privileged account. Successful exploitation can provide administrativ",
+      "published": "2026-12-29T00:00:00+00:00",
+      "source": "CISA KEV",
+      "category": "Cybersecurity"
+    },
+    {
+      "title": "CVE-2026-152654: SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
+      "summary": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and mo",
+      "published": "2026-12-28T00:00:00+00:00",
+      "source": "CISA KEV",
+      "category": "Cybersecurity"
+    },
+    {
+      "title": "CVE-2026-139968: Six Apart Movable Type Code Injection Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
+      "summary": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
+      "published": "2026-12-28T00:00:00+00:00",
+      "source": "CISA KEV",
+      "category": "Cybersecurity"
+    },
+    {
+      "title": "CVE-2026-155261: Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261",
+      "summary": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections v",
+      "published": "2026-12-28T00:00:00+00:00",
+      "source": "CISA KEV",
+      "category": "Cybersecurity"
+    },
     {
       "title": "CVE-2026-156442: Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156442",
@@ -424,62 +480,6 @@
       "published": "2026-12-09T07:00:00+00:00",
       "source": "Fortinet",
       "category": "Fortinet"
-    },
-    {
-      "title": "Denial of service in the SSLVPN",
-      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-288",
-      "summary": "CVSSv3 Score: 5.9 An excessive iteration vulnerability [CWE-834] in the FortiOS SSL VPN FTP proxy response parsing may allow a remote unauthenticated attacker to cause a Denial of Service via a malicious FTP response. This requires the victim to visit a malici",
-      "published": "2026-12-09T07:00:00+00:00",
-      "source": "Fortinet",
-      "category": "Fortinet"
-    },
-    {
-      "title": "Improper authentication in OFTP",
-      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-294",
-      "summary": "CVSSv3 Score: 8.3 An improper authentication vulnerability [CWE-287] in FortiManager, FortiAnalyzer may allow an unauthenticated attacker to authenticate to the oftp port via crafted oftp requests. Revised on 2026-12-09 00:00:00",
-      "published": "2026-12-09T07:00:00+00:00",
-      "source": "Fortinet",
-      "category": "Fortinet"
-    },
-    {
-      "title": "Improper input validation in Windows Agent Templates",
-      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-286",
-      "summary": "CVSSv3 Score: 2.2 An improper input validation vulnerability [CWE-20] in FortiSIEM Windows Agent templates may allow an authenticated attacker to submit invalid parameters via proxied requests. Revised on 2026-12-09 00:00:00",
-      "published": "2026-12-09T07:00:00+00:00",
-      "source": "Fortinet",
-      "category": "Fortinet"
-    },
-    {
-      "title": "Improper limitation of a pathname to a restricted directory in clusterd",
-      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-295",
-      "summary": "CVSSv3 Score: 9.8 An Improper Limitation of a Pathname to a Restricted Directory [CWE-22] in FortiManager, FortiAnalyzer, FortiManager Cloud and FortiAnalyzer Cloud may allow an unauthenticated attacker to execute arbitrary code or commands via specially craft",
-      "published": "2026-12-09T07:00:00+00:00",
-      "source": "Fortinet",
-      "category": "Fortinet"
-    },
-    {
-      "title": "Multiple Improper Access Control vulnerabilities inside API endpoints",
-      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-283",
-      "summary": "CVSSv3 Score: 7.5 Improper Access Control vulnerabilities [CWE-284] in FortiSIEM may allow an attacker to disclose confidential information via crafted requests. Revised on 2026-12-09 00:00:00",
-      "published": "2026-12-09T07:00:00+00:00",
-      "source": "Fortinet",
-      "category": "Fortinet"
-    },
-    {
-      "title": "CVE-2026-23871: Meta Platforms WhatsApp Improper Input Validation Vulnerability",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23871",
-      "summary": "Meta Platforms WhatsApp contains an improper input validation that could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was r",
-      "published": "2026-12-09T00:00:00+00:00",
-      "source": "CISA KEV",
-      "category": "Cybersecurity"
-    },
-    {
-      "title": "CVE-2026-52910: Linux Kernel BPF Reuseport Race Condition Vulnerability",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910",
-      "summary": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker wit",
-      "published": "2026-12-09T00:00:00+00:00",
-      "source": "CISA KEV",
-      "category": "Cybersecurity"
     }
   ]
 }
